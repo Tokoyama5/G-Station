@@ -2,7 +2,7 @@
    𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏 — app logic
    Sections:
      A. Helpers and image fallback
-     B. Game data (edit game text here)
+     B. Game data (edit game text, images, and download links here)
      C. Page renderers: home, game page
      D. Featured slider
      E. Routing (reads the #/game/... address)
@@ -57,6 +57,10 @@ const GAMES = [
       'Minecraft is a sandbox game built around one simple idea: give players a world made of blocks and let them decide what happens next. The world is procedurally generated and effectively open-ended, with mountains, deserts, oceans, caves, and dense forests stretching as far as you are willing to walk, swim, or dig.',
       'Building is at the heart of the experience. Gathering wood, stone, sand, and ore lets you craft tools, shelters, farms, and machines, and the same blocks can become a cottage, a castle, a redstone-powered contraption, or a pixel-art mural. Survival mode adds light resource pressure: you must find food, manage health, and prepare for the night, when hostile creatures roam the surface.',
       'Exploration rewards curiosity. Caves hide ore and underground lakes, villages offer trading, and deeper ruins hold rarer treasure. Creative mode removes the limits entirely, letting builders focus on design alone, while multiplayer servers let friends share one world and collaborate on projects together.'
+    ],
+    downloads: [
+      { label: 'Official site', url: 'https://www.minecraft.net/en-us/get-minecraft' },
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.mojang.minecraftpe' }
     ]
   },
   {
@@ -66,6 +70,18 @@ const GAMES = [
       'Blood Strike is a first-person shooter built for mobile devices, focused on fast, team-based combat. Matches take place in compact arenas where positioning, reaction time, and communication often decide each round. Weapons are designed to reward accuracy and controlled firing rather than sheer volume.',
       'The game centers on multiplayer play. Players join short, objective-driven matches and team modes, and characters with distinct abilities add variety. Each playstyle has a place, whether you prefer to lead an assault, support teammates, or hold a flank.',
       'Controls are designed for touchscreens, with adjustable aim and fire layouts. Matches are short, which makes it easy to jump in between other activities. Because modes, characters, and balance change with updates, check the official store listing for the latest details.'
+    ],
+    downloads: [
+      { label: 'Google Play (Android)', url: 'https://play.google.com/store/apps/details?id=com.netease.newspike' },
+      { label: 'Steam (PC)', url: 'https://store.steampowered.com/app/3199170/Blood_Strike/' }
+    ]
+  },
+  {
+    id: 'codm', name: 'Call of Duty: Mobile', img: 'codm.jpg',
+    short: 'Fast-paced multiplayer shooting on your phone.',
+    long: [
+      'Call of Duty: Mobile brings the series\' fast-paced first-person shooting to smartphones and tablets. Matches are built around quick reactions, smooth aiming, and teamwork, with a range of multiplayer modes and maps for different styles of play.',
+      'The game is designed for touchscreens, with customizable controls so you can set up buttons and aim in the way that feels most natural. Short matches make it easy to play in brief sessions, while longer rounds reward practice and strategy.'
     ]
   }
 ];
@@ -113,6 +129,13 @@ function showGame(g) {
       <h1>${g.name}</h1>
       ${g.long.map(p => `<p>${p}</p>`).join('')}
       ${g.playable ? '<div class="gameBox"></div>' : ''}
+      ${g.downloads ? `
+        <section class="section">
+          <h2>Download</h2>
+          <div class="links">
+            ${g.downloads.map(d => `<a href="${d.url}" target="_blank" rel="noopener">${d.label}</a>`).join('')}
+          </div>
+        </section>` : ''}
     </article>`;
   return g.playable ? PLAY[g.id](app.querySelector('.gameBox')) : null;
 }
