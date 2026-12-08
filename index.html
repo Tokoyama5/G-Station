@@ -514,6 +514,18 @@
       gap: 0.65rem;
     }
 
+    button, [role="button"] {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .banner-overlay,
+    .banner-bg-img,
+    .img-fallback,
+    .card-badge {
+      pointer-events: none;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -527,6 +539,13 @@
       border: 1px solid transparent;
       transition: all var(--transition-fast);
       text-decoration: none;
+      position: relative;
+      z-index: 2;
+      touch-action: manipulation;
+    }
+
+    .btn:active, .nav-btn:active, .carousel-arrow:active {
+      transform: scale(0.96);
     }
 
     .btn-primary {
@@ -1504,30 +1523,21 @@
     (function () {
       "use strict";
 
-      /* =========================================================
-         1. IMAGE FALLBACK HANDLER (Graceful missing image support)
-      ========================================================= */
-      function applyImageFallback(imgElement) {
-        if (!imgElement || imgElement.dataset.fallbackApplied === "true") return;
-        imgElement.dataset.fallbackApplied = "true";
+      function initGStation() {
+        if (window.__gstationInitialized) return;
+        window.__gstationInitialized = true;
 
-        const title = imgElement.dataset.fallbackTitle || imgElement.alt || "Image Preview";
-        const fallbackDiv = document.createElement("div");
-        fallbackDiv.className = "img-fallback";
-        fallbackDiv.setAttribute("role", "img");
-        fallbackDiv.setAttribute("aria-label", title);
+        /* =========================================================
+           1. IMAGE FALLBACK HANDLER (Graceful missing image support)
+        ========================================================= */
+        function applyImageFallback(imgElement) {
+          if (!imgElement || imgElement.dataset.fallbackApplied === "true") return;
+          imgElement.dataset.fallbackApplied = "true";
 
-        const icon = document.createElement("div");
-        icon.className = "img-fallback-icon";
-        icon.textContent = title.toLowerCase().includes("avatar") ? "👤" : "🎮";
+          const title = imgElement.dataset.fallbackTitle || imgElement.alt || "Image Preview";
+          const fallbackDiv = document.createElement("div");
+          fallbackDiv.className = "img-fallback";
+          fallbackDiv.setAttribute("role", "img");
+          fallbackDiv.setAttribute("aria-label", title);
 
-        const label = document.createElement("div");
-        label.className = "img-fallback-label";
-        label.textContent = title;
-
-        const sub = document.createElement("div");
-        sub.className = "img-fallback-sub";
-        sub.textContent = "Place " + imgElement.getAttribute("src") + " in the root folder";
-
-        fallbackDiv.appendChild(icon);
-        fallbackDiv.
+          const icon = document.cr
