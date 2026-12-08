@@ -27,7 +27,7 @@ const media = (src, name, cls = '') =>
 /* ---------- B. Game data ---------- */
 const GAMES = [
   {
-    id: 'snake', name: 'Snake', img: null, playable: true,
+    id: 'snake', name: 'Snake', img: 'snake.jpg', playable: true,
     short: 'Eat, grow, and avoid the walls and your own tail.',
     long: [
       'Snake is the classic arcade challenge: steer a growing line around a small grid, collecting food to get longer. Every meal makes the snake harder to control, so the game tests planning as much as reflexes.',
@@ -35,7 +35,7 @@ const GAMES = [
     ]
   },
   {
-    id: 'mole', name: 'Hit the Mole', img: null, playable: true,
+    id: 'mole', name: 'Hit the Mole', img: 'mole.jpg', playable: true,
     short: 'Tap the holes fast. Hit 25 moles to win.',
     long: [
       'Hit the Mole is a fast reaction game. Moles pop up from nine holes at random, and you have a short window to tap them before they disappear again.',
@@ -43,7 +43,7 @@ const GAMES = [
     ]
   },
   {
-    id: 'cube', name: 'Cube Tower', img: null, playable: true,
+    id: 'cube', name: 'Cube Tower', img: 'cube.jpg', playable: true,
     short: 'Drop swinging blocks with precision. Stack 15 to win.',
     long: [
       'Cube Tower tests your timing. A block slides back and forth above the tower, and each tap drops it onto the stack. Any part that overhangs is trimmed away, so the tower gets narrower as it grows.',
