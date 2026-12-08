@@ -1,297 +1,1533 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090b16">
-<title>GameZone — Play. Explore. Repeat.</title>
-<style>
-:root{--bg:#090b16;--panel:#111629;--panel2:#171e35;--cyan:#35e6ff;--purple:#a879ff;--pink:#ff62c8;--text:#f4f6ff;--muted:#9ca8c7;--line:rgba(153,174,255,.14);--glow:0 0 28px rgba(53,230,255,.16)}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(117,69,206,.2),transparent 35%),radial-gradient(ellipse at 5% 20%,rgba(27,174,208,.1),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}.nav{display:flex;gap:24px}.nav a{color:var(--muted);text-decoration:none;font-size:.92rem}.nav a:hover{color:var(--cyan)}.hero{padding:76px 0 52px;text-align:center}.eyebrow{color:var(--cyan);font-size:.76rem;letter-spacing:.24em;font-weight:800}.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.02;letter-spacing:-.055em;margin:16px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#9e8aff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:590px;margin:18px auto 28px}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;color:#071019;background:linear-gradient(100deg,var(--cyan),#8c9cff);box-shadow:var(--glow);transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{color:var(--text);background:var(--panel2);border:1px solid var(--line);box-shadow:none}.notice{margin:10px auto 38px;text-align:center;color:#b8a9ff;background:rgba(168,121,255,.09);border:1px solid rgba(168,121,255,.2);border-radius:12px;padding:11px 14px;font-size:.88rem;max-width:650px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:28px 0 20px}.section-head h2{font-size:1.8rem;margin:0;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;color:var(--text);outline:none}.search:focus{border-color:var(--cyan)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);padding:9px 14px;font-size:.85rem}.filter.active{background:rgba(53,230,255,.12);border-color:rgba(53,230,255,.5);color:var(--cyan)}.games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.game-card{background:linear-gradient(150deg,rgba(25,34,60,.98),rgba(15,20,37,.98));border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;display:flex;flex-direction:column;transition:transform .22s,border-color .22s;position:relative;overflow:hidden}.game-card:hover{transform:translateY(-5px);border-color:rgba(53,230,255,.42)}.game-icon{height:112px;border-radius:13px;background:radial-gradient(circle at 50% 45%,rgba(53,230,255,.17),transparent 58%),#0c1223;display:grid;place-items:center;font-size:3.3rem;margin-bottom:16px}.game-card:nth-child(2) .game-icon{background:radial-gradient(circle,rgba(255,98,200,.2),transparent 60%),#0c1223}.game-card:nth-child(3) .game-icon{background:radial-gradient(circle,rgba(168,121,255,.22),transparent 60%),#0c1223}.game-card h3{margin:0 0 5px;font-size:1.12rem}.game-card p{margin:0 0 18px;color:var(--muted);font-size:.86rem;flex:1}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.tag{font-size:.72rem;color:#b9c5e7;background:rgba(255,255,255,.06);padding:5px 9px;border-radius:99px}.play{padding:9px 14px;border:0;border-radius:9px;color:#06121a;background:var(--cyan);font-weight:900}.empty{display:none;color:var(--muted);padding:24px;text-align:center}.about{margin:76px 0 0;display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.about-card,.dev-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}.about h2{margin:0 0 10px}.about p{color:var(--muted);margin:0}.dev{display:flex;align-items:center;gap:15px}.dev img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);background:#202944}.dev h3{margin:0}.dev small{color:var(--cyan)}.socials{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}.socials a{color:var(--muted);text-decoration:none;font-size:.88rem}.socials a:hover{color:var(--cyan)}footer{border-top:1px solid var(--line);margin-top:60px;padding:22px 0 32px;color:var(--muted);font-size:.82rem;text-align:center}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏 — Modern Gaming Portal</title>
+  <style>
+    :root {
+      --bg-primary: #090b10;
+      --bg-secondary: #111520;
+      --bg-card: #161b29;
+      --bg-card-hover: #1d2436;
+      --accent-primary: #00e5ff;
+      --accent-secondary: #7c4dff;
+      --accent-warm: #ff5252;
+      --accent-green: #00e676;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(0, 229, 255, 0.35);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition-fast: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-smooth: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* game library */
-.library-section{margin:58px auto 0}.library-card{background:linear-gradient(145deg,rgba(25,34,60,.98),rgba(15,20,37,.98));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:220px 1fr;max-width:760px}
-.library-art{min-height:220px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(104,211,118,.28),transparent 58%),linear-gradient(145deg,#182c25,#101a20)}
-.library-art img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}.library-art.image-missing::after{content:"MINECRAFT";font-weight:900;letter-spacing:.18em;color:#b6e8c0;font-size:1.1rem}.dev.image-missing::after{content:"TK";display:grid;place-items:center;width:68px;height:68px;flex:0 0 68px;border-radius:50%;border:2px solid var(--cyan);background:#202944;color:var(--cyan);font-weight:900}.library-copy{padding:22px;display:flex;flex-direction:column;align-items:flex-start}.library-copy h3{margin:8px 0 6px;font-size:1.35rem}.library-copy p{color:var(--muted);margin:0 0 16px;font-size:.9rem}
-.library-detail{position:fixed;inset:0;z-index:30;background:rgba(4,6,14,.96);backdrop-filter:blur(12px);display:none;overflow:auto;padding:16px}.library-detail.open{display:block}
-.library-detail-shell{width:min(900px,100%);margin:10px auto 30px;background:linear-gradient(145deg,#141c32,#0d1222);border:1px solid rgba(111,143,255,.24);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 20px 80px #0009}
-.library-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.library-detail-head h2{margin:0;font-size:clamp(1.5rem,4vw,2.2rem)}
-.library-hero{position:relative;margin:18px 0 24px;min-height:210px;border-radius:16px;display:grid;place-items:center;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(104,211,118,.3),transparent 58%),linear-gradient(145deg,#182c25,#101a20);font-size:5rem}.library-hero img{width:100%;height:260px;object-fit:cover;display:block}.library-hero span{display:block;position:absolute;left:0;right:0;bottom:34px;text-align:center;text-shadow:0 2px 12px #000;font-size:.85rem;letter-spacing:.2em;color:#b6e8c0;font-weight:800}
-.library-detail h3{margin:24px 0 8px;color:var(--cyan)}.library-detail p,.library-detail li{color:var(--muted)}.library-detail p{line-height:1.8}.library-detail ul{padding-left:22px}
-.library-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.library-links a{display:inline-block;text-decoration:none}.library-note{border:1px solid rgba(168,121,255,.25);background:rgba(168,121,255,.08);border-radius:12px;padding:12px 14px;color:#c8baff;font-size:.88rem;margin-top:18px}
-@media(max-width:600px){.library-card{grid-template-columns:1fr}.library-art{min-height:145px}.library-copy{padding:17px}.library-detail{padding:8px}.library-detail-shell{padding:14px;margin:4px auto 20px}.library-hero{min-height:150px}}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* game overlay */
-.game-modal{position:fixed;inset:0;z-index:20;background:rgba(4,6,14,.94);backdrop-filter:blur(12px);display:none;overflow:auto;padding:16px;overscroll-behavior:contain}.game-modal.open{display:block}.game-modal,.library-detail{overscroll-behavior:contain}.game-shell{width:min(760px,100%);margin:10px auto 30px;background:linear-gradient(145deg,#141c32,#0d1222);border:1px solid rgba(111,143,255,.24);border-radius:20px;padding:18px;box-shadow:0 20px 80px #0009}.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.game-head h2{margin:0;font-size:1.35rem}.close{width:40px;height:40px;border-radius:11px;background:#222b45;border:1px solid var(--line);color:white;font-size:1.4rem}.game-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);margin:10px 0 14px}.stat{background:#0a1020;border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:.9rem}.stat b{color:var(--cyan);margin-left:5px}.game-options{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.game-options label{font-size:.82rem;color:var(--muted)}select{background:#0b1223;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px}.stage{position:relative;display:grid;place-items:center;min-height:300px;background:radial-gradient(circle at 50% 40%,rgba(52,88,160,.12),transparent 60%),#080d1a;border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}.stage canvas{display:block;width:min(100%,520px);height:auto;max-height:62vh;touch-action:none}.overlay-message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,9,20,.66);text-align:center;padding:20px}.overlay-message.hidden{display:none}.overlay-message h3{margin:0;font-size:1.6rem}.overlay-message p{margin:0;color:var(--muted)}.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}.game-controls button:focus-visible,.filter:focus-visible,.play:focus-visible,.close:focus-visible,.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.control-pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin:12px auto 2px}.control-pad button{border:1px solid rgba(53,230,255,.3);background:#17243b;color:var(--cyan);border-radius:10px;font-size:1.15rem;touch-action:none}.control-pad .up{grid-column:2}.control-pad .left{grid-column:1;grid-row:2}.control-pad .down{grid-column:2;grid-row:2}.control-pad .right{grid-column:3;grid-row:2}.mole-grid{width:min(100%,420px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}.hole{aspect-ratio:1;border-radius:50%;border:3px solid #263555;background:radial-gradient(circle,#070b15 48%,#1a2540 51%,#10182c 70%);color:transparent;font-size:2.6rem;touch-action:manipulation;user-select:none}.hole.mole{color:#ffd17b;border-color:#a879ff;background:radial-gradient(circle at 50% 60%,#7140a5,#1a1737 62%);box-shadow:0 0 18px #a879ff66}.hint{color:var(--muted);text-align:center;font-size:.82rem;margin:10px 0 0}
-@media(max-width:850px){.games{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}@media(max-width:520px){.wrap{width:calc(100% - 26px)}.topbar{height:62px}.nav{gap:13px}.nav a{font-size:.82rem}.hero{padding:58px 0 34px}.hero h1{font-size:2.8rem}.games{gap:10px}.game-card{padding:12px;border-radius:14px}.game-icon{height:88px;font-size:2.7rem}.game-card p{font-size:.8rem}.card-bottom{align-items:flex-start;flex-direction:column}.play{width:100%}.game-modal{padding:8px}.game-shell{padding:12px;border-radius:15px;margin:4px auto 20px}.stage{min-height:260px}.game-head h2{font-size:1.15rem}.about-card,.dev-card{padding:18px}}
-</style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(124, 77, 255, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.10), transparent 38%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Navigation Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #05070b;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #ffffff 30%, var(--accent-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn.active {
+      color: var(--accent-primary);
+      background: rgba(0, 229, 255, 0.1);
+      border-color: var(--border-accent);
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Featured Banners Carousel */
+    .featured-section {
+      margin-bottom: 2.75rem;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-secondary);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform var(--transition-smooth);
+      will-change: transform;
+    }
+
+    .banner-slide {
+      min-width: 100%;
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: flex-end;
+      cursor: pointer;
+      overflow: hidden;
+      background: linear-gradient(135deg, #131a2c 0%, #1d263f 100%);
+    }
+
+    .banner-slide.banner-minecraft {
+      background: linear-gradient(135deg, #132a1c 0%, #1b4332 55%, #0f172a 100%);
+    }
+
+    .banner-slide.banner-bloodstrike {
+      background: linear-gradient(135deg, #2b1118 0%, #4a1525 55%, #0f172a 100%);
+    }
+
+    .banner-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s ease;
+      z-index: 1;
+    }
+
+    .banner-slide:hover .banner-bg-img {
+      transform: scale(1.03);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(9, 11, 16, 0.92) 0%,
+        rgba(9, 11, 16, 0.68) 55%,
+        rgba(9, 11, 16, 0.25) 100%
+      );
+      z-index: 2;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 3;
+      padding: 2.25rem 2.5rem;
+      max-width: 620px;
+    }
+
+    .banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--accent-primary);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      margin-bottom: 0.85rem;
+    }
+
+    .banner-slide.banner-bloodstrike .banner-tag {
+      background: rgba(255, 82, 82, 0.18);
+      color: #ff8a80;
+      border-color: rgba(255, 82, 82, 0.4);
+    }
+
+    .banner-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+      color: #ffffff;
+    }
+
+    .banner-desc {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 1.35rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-primary);
+      color: #05070b;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.68rem 1.3rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .banner-slide.banner-bloodstrike .banner-cta {
+      background: #ff5252;
+      color: #ffffff;
+    }
+
+    .banner-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35);
+    }
+
+    .banner-slide.banner-bloodstrike .banner-cta:hover {
+      box-shadow: 0 6px 20px rgba(255, 82, 82, 0.4);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(9, 11, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent-primary);
+      color: #05070b;
+      border-color: var(--accent-primary);
+    }
+
+    .carousel-arrow.prev { left: 14px; }
+    .carousel-arrow.next { right: 14px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      right: 20px;
+      z-index: 4;
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .carousel-dot {
+      width: 26px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .carousel-dot.active {
+      width: 40px;
+      background: var(--accent-primary);
+    }
+
+    /* Game Library Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-card-hover);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d111a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .card-media canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, #162035, #1e1b38);
+      color: var(--text-primary);
+    }
+
+    .img-fallback-icon {
+      font-size: 2.2rem;
+    }
+
+    .img-fallback-label {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .img-fallback-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(9, 11, 16, 0.8);
+      color: var(--accent-primary);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-badge.featured-tag {
+      color: #ffd54f;
+      border-color: rgba(255, 213, 79, 0.4);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #00b8d4);
+      color: #05070b;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 4px 16px rgba(0, 229, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Game Details & Play View */
+    .back-bar {
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .detail-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .detail-hero {
+      position: relative;
+      width: 100%;
+      background: #0d111a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .detail-hero img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      background: #090b10;
+    }
+
+    .detail-hero .img-fallback {
+      min-height: 280px;
+    }
+
+    .detail-content {
+      padding: 2rem;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .detail-title {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .meta-pill {
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .detail-article {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      line-height: 1.78;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .detail-article h3 {
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .detail-article h3::before {
+      content: "▸";
+      color: var(--accent-primary);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 0.5rem 0;
+    }
+
+    .feature-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+
+    .feature-box strong {
+      display: block;
+      color: var(--accent-primary);
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .feature-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Playable Arcade Stage */
+    .arcade-stage {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hud-bar {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+    }
+
+    .hud-item span {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: block;
+    }
+
+    .hud-item strong {
+      color: var(--accent-primary);
+      font-size: 1.25rem;
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      background: #07090e;
+      border: 2px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.12);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .canvas-frame canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 11, 16, 0.84);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      gap: 0.85rem;
+      z-index: 5;
+    }
+
+    .game-overlay.hidden {
+      display: none;
+    }
+
+    .game-overlay h3 {
+      font-size: 1.55rem;
+      color: #ffffff;
+    }
+
+    .game-overlay p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 300px;
+    }
+
+    /* Mobile Touch Controls for Snake */
+    .dpad-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 58px);
+      grid-template-rows: repeat(2, 54px);
+      gap: 8px;
+      margin-top: 0.35rem;
+      touch-action: manipulation;
+    }
+
+    .dpad-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .dpad-btn:active {
+      background: var(--accent-primary);
+      color: #05070b;
+    }
+
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 2; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+
+    /* Hit the Mole Grid */
+    .mole-board {
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 14px;
+      background: #07090e;
+      border: 2px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      position: relative;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .mole-hole {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 50% 65%, #1e293b 0%, #0f172a 75%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .mole-hole:active {
+      transform: scale(0.95);
+    }
+
+    .mole-hole.active {
+      border-color: var(--accent-primary);
+      background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.2), #0f172a 80%);
+    }
+
+    .mole-hole.whacked {
+      border-color: var(--accent-green);
+      background: radial-gradient(circle at 50% 50%, rgba(0, 230, 118, 0.25), #0f172a 80%);
+    }
+
+    .mole-sprite {
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.16s ease-out, opacity 0.16s ease-out;
+      pointer-events: none;
+    }
+
+    .mole-hole.active .mole-sprite,
+    .mole-hole.whacked .mole-sprite {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Developer Page */
+    .dev-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .dev-avatar-wrap {
+      width: 200px;
+      height: 200px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid var(--border-accent);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.18);
+      background: var(--bg-secondary);
+      margin: 0 auto;
+    }
+
+    .dev-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dev-info h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .dev-role {
+      color: var(--accent-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1.15rem;
+      display: inline-block;
+    }
+
+    .dev-bio {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .dev-project-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dev-project-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .dev-project-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .social-placeholders {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(9, 11, 16, 0.9);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .banner-slide {
+        min-height: 290px;
+      }
+
+      .banner-content {
+        padding: 1.6rem 1.35rem 2.3rem;
+      }
+
+      .banner-title {
+        font-size: 1.65rem;
+      }
+
+      .carousel-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+
+      .detail-content {
+        padding: 1.35rem;
+      }
+
+      .detail-title {
+        font-size: 1.6rem;
+      }
+
+      .dev-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .dev-avatar-wrap {
+        width: 150px;
+        height: 150px;
+      }
+
+      .social-placeholders {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-container {
+        padding: 0.75rem 0.9rem;
+      }
+
+      .brand-title {
+        font-size: 1.22rem;
+      }
+
+      .nav-btn {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      .banner-slide {
+        min-height: 265px;
+      }
+
+      .banner-title {
+        font-size: 1.42rem;
+      }
+
+      .banner-desc {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="wrap topbar"><a class="brand" href="#" style="text-decoration:none;color:inherit">GAME<span>ZONE</span></a><nav class="nav"><a href="#games">Games</a><a href="#library">Library</a><a href="#about">About</a><a href="#developer">Developer</a></nav></header>
-<main>
-<section class="hero wrap"><div class="eyebrow">YOUR NEXT ARCADE OBSESSION</div><h1>PLAY. <span>EXPLORE.</span><br>REPEAT.</h1><p>Jump into quick challenges, chase high scores, and find your next favorite little obsession. Your arcade starts here.</p><div class="hero-actions"><a class="btn" href="#games" style="text-decoration:none">Explore games</a><a class="btn secondary" href="#about" style="text-decoration:none">Discover GameZone</a></div></section>
-<div class="wrap"><div class="notice">✦ GameZone is under development. More games coming soon!</div></div>
-<section class="wrap" id="games"><div class="section-head"><div><div class="eyebrow">THE ARCADE</div><h2>Choose your game</h2><p>Four quick games. Endless reasons to try again.</p></div></div>
-<div class="tools"><input id="search" class="search" type="search" placeholder="Search games..." aria-label="Search games"><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="arcade">Arcade</button><button class="filter" data-filter="puzzle">Puzzle</button></div></div>
-<div class="games" id="gameCards">
-<article class="game-card" data-name="snake" data-category="arcade"><div class="game-icon">🐍</div><h3>Snake</h3><p>Eat, grow, and dodge your own tail. How long can you survive?</p><div class="card-bottom"><span class="tag">Arcade · Classic</span><button class="play" data-game="snake">Play now</button></div></article>
-<article class="game-card" data-name="hit the mole" data-category="arcade"><div class="game-icon">🔨</div><h3>Hit the Mole</h3><p>Keep your eyes sharp and tap the mole before it disappears.</p><div class="card-bottom"><span class="tag">Arcade · Reflex</span><button class="play" data-game="mole">Play now</button></div></article>
-<article class="game-card" data-name="cube tower" data-category="arcade"><div class="game-icon">🧊</div><h3>Cube Tower</h3><p>Drop each moving block perfectly and build the tallest tower.</p><div class="card-bottom"><span class="tag">Arcade · Skill</span><button class="play" data-game="cube">Play now</button></div></article>
-<article class="game-card" data-name="hextris" data-category="puzzle"><div class="game-icon">⬡</div><h3>Hextris</h3><p>Rotate the hexagon, line up colors, and clear incoming blocks.</p><div class="card-bottom"><span class="tag">Puzzle · Strategy</span><button class="play" data-game="hex">Play now</button></div></article>
-</div><div class="empty" id="empty">No games match that search.</div></section>
 
-<section class="wrap library-section" id="library">
-  <div class="section-head"><div><div class="eyebrow">GAME LIBRARY</div><h2>Explore popular games</h2><p>Discover what makes each game worth playing.</p></div></div>
-  <article class="library-card">
-    <div class="library-art"><img src="minecraft.jpg" alt="Minecraft world artwork"></div>
-    <div class="library-copy"><span class="tag">Sandbox · Adventure · Creative</span><h3>Minecraft</h3>
-      <p>Explore a world made of blocks, gather resources, build anything you imagine, and create your own adventure.</p>
-      <button type="button" class="play" id="openMinecraft" aria-controls="minecraftDetail" aria-expanded="false">Explore game</button>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="Go to 𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏 Home">
+        <div class="brand-badge">G:</div>
+        <span class="brand-title">𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏</span>
+      </div>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button type="button" class="nav-btn active" id="navHomeBtn" data-nav="home">Game Library</button>
+        <button type="button" class="nav-btn" id="navDevBtn" data-nav="developer">Developer Information</button>
+      </nav>
     </div>
-  </article>
-</section>
+  </header>
 
-<section class="wrap about" id="about"><div class="about-card"><div class="eyebrow">ABOUT THE ARCADE</div><h2>Small games. Big energy.</h2><p>GameZone is a lightweight browser arcade built for quick play on phones, tablets, and desktops. No downloads, accounts, or extra libraries — just open a game and play. Best scores are saved on this device when browser storage is available.</p></div>
-<div class="dev-card" id="developer"><div class="eyebrow">THE CREATOR</div><div class="dev" style="margin-top:12px"><img src="avatar.jpg" alt="Tokoyama"><div><h3>Tokoyama</h3><small>GameZone Developer</small></div></div><div class="socials"><a href="https://www.instagram.com/i.toko_67/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/ui_fathi" target="_blank" rel="noopener noreferrer">Twitter / X ↗</a></div></div></section>
-</main><footer><div class="wrap">© <span id="year"></span> GameZone · Made for curious players.</div></footer>
+  <main>
+    <!-- HOME VIEW: Featured Banners + Game Library -->
+    <section id="view-home" class="view-section active" aria-label="Home">
+      
+      <!-- Featured Games Carousel -->
+      <div class="featured-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Spotlights</h2>
+            <p class="section-subtitle">Swipe or use arrows to explore spotlight titles</p>
+          </div>
+        </div>
 
+        <div class="carousel-wrapper" id="featuredCarousel">
+          <div class="carousel-track" id="carouselTrack">
+            
+            <!-- Slide 1: Minecraft -->
+            <div class="banner-slide banner-minecraft" id="bannerMinecraft" role="button" tabindex="0" aria-label="View Minecraft Details">
+              <img src="minecraft.jpg" alt="Minecraft Featured Banner" class="banner-bg-img" data-fallback-title="Minecraft" />
+              <div class="banner-overlay"></div>
+              <div class="banner-content">
+                <span class="banner-tag">Featured Sandbox Adventure</span>
+                <h2 class="banner-title">Minecraft</h2>
+                <p class="banner-desc">
+                  Shape limitless procedural worlds, gather resources, engineer redstone contraptions, and survive across diverse biomes and dimensions.
+                </p>
+                <span class="banner-cta">Explore Game Details &rarr;</span>
+              </div>
+            </div>
 
-<section class="library-detail" id="minecraftDetail" role="dialog" aria-modal="true" aria-labelledby="minecraftTitle" aria-hidden="true"><div class="library-detail-shell">
-  <div class="library-detail-head"><div><div class="eyebrow">GAME SPOTLIGHT</div><h2 id="minecraftTitle">Minecraft</h2></div><button type="button" class="close" id="closeMinecraft" aria-label="Close Minecraft details">×</button></div>
-  <div class="library-hero"><img src="minecraft.jpg" alt="Minecraft world"><span>BUILD · EXPLORE · SURVIVE</span></div>
-  <h3>Discover a world without limits</h3>
-  <p>Minecraft is one of the world's best-known sandbox games, offering a creative experience built around exploration, construction, and adventure. Its world is made of blocks that you can break, collect, craft with, and place to shape the environment around you. You might build a small shelter in a forest, design a huge castle on a mountain, create a working farm, or plan an entire city. The way you play is up to you: there is no single route that every player has to follow.</p>
-  <p>Each world can take you through different landscapes, including forests, deserts, mountains, oceans, and underground caves. As you explore, you can gather materials, discover useful resources, craft tools, and gradually take on bigger projects. The world also has creatures, challenges, and hidden places that make every journey feel different.</p>
-  <p>There is more to Minecraft than building. You can travel underground to search for valuable materials, explore unfamiliar areas, improve your equipment, and face the challenges that come with surviving in the world. You can play at your own pace, focus on designing impressive structures, or turn your journey into a long adventure.</p>
-  <h3>Choose your play style</h3>
-  <ul><li><strong>Survival Mode:</strong> Begin with very little, collect resources, craft tools, build shelter, and manage your supplies while exploring a world full of challenges.</li>
-  <li><strong>Creative Mode:</strong> Focus on imagination and construction. Enjoy broad building freedom, access to resources, and the ability to fly while creating your own designs.</li>
-  <li><strong>Multiplayer:</strong> Join compatible shared worlds or servers to build, explore, and take part in activities with other players. Available options depend on your edition and platform.</li></ul>
-  <h3>What makes Minecraft special?</h3>
-  <ul><li>Freedom to build anything from simple homes to enormous creative projects.</li><li>Procedurally generated worlds with varied landscapes to explore.</li><li>Crafting and resource gathering that let you improve your equipment.</li><li>Creatures, caves, and discoveries that add variety to exploration.</li><li>Solo play as well as multiplayer experiences on supported platforms.</li><li>Community-created content, add-ons, and other extra experiences, depending on edition and platform.</li></ul>
-  <h3>Available platforms</h3>
-  <p>Minecraft is available on a range of devices, including Windows computers, consoles, and mobile devices. Features and edition names can differ between platforms. Bedrock Edition supports cross-platform multiplayer between supported devices when the relevant requirements are met.</p>
-  <div class="library-note">Edition, features, multiplayer compatibility, and prices can vary by device and region. Use official store pages to check the version available for your platform.</div>
-  <h3>Official game information and download pages</h3>
-  <p>For the safest and most reliable information, use the game's official website or the official store for your device.</p>
-  <div class="library-links"><a class="btn" href="https://www.minecraft.net/en-us/about-minecraft" target="_blank" rel="noopener noreferrer">Official Minecraft website ↗</a>
-  <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
-  <a class="btn secondary" href="https://www.minecraft.net/en-us/store/minecraft-java-bedrock-edition-pc" target="_blank" rel="noopener noreferrer">PC edition ↗</a></div>
-</div></section>
+            <!-- Slide 2: Blood Strike -->
+            <div class="banner-slide banner-bloodstrike" id="bannerBloodStrike" role="button" tabindex="0" aria-label="View Blood Strike Details">
+              <img src="Bloodstrike.jpg" alt="Blood Strike Featured Banner" class="banner-bg-img" data-fallback-title="Blood Strike" />
+              <div class="banner-overlay"></div>
+              <div class="banner-content">
+                <span class="banner-tag">Featured Tactical FPS</span>
+                <h2 class="banner-title">Blood Strike</h2>
+                <p class="banner-desc">
+                  Fast-paced hero-based tactical shooter featuring fluid parkour mobility, customizable weapons, and high-intensity Battle Royale combat.
+                </p>
+                <span class="banner-cta">Explore Game Details &rarr;</span>
+              </div>
+            </div>
 
-<div class="game-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-hidden="true"><div class="game-shell"><div class="game-head"><h2 id="gameTitle">Game</h2><button class="close" id="closeGame" aria-label="Close game">×</button></div><div class="game-meta"><div class="stat">Score <b id="score">0</b></div><div class="stat" id="bestStat">Best <b id="best">0</b></div><div class="stat" id="timeStat" hidden>Time <b id="time">30</b></div></div><div class="game-options"><label for="difficulty">Speed / difficulty</label><select id="difficulty"><option value="0.8">Slow · Easy</option><option value="1" selected>Normal</option><option value="1.25">Fast · Hard</option></select><button class="btn secondary" id="pauseBtn" hidden>Pause</button><button class="btn secondary" id="restartBtn">Restart</button></div>
-<div class="stage" id="stage"><canvas id="canvas" width="520" height="520"></canvas><div class="overlay-message" id="message"><h3 id="messageTitle">Ready?</h3><p id="messageText">Press start when you're ready.</p><button class="btn" id="startBtn">Start game</button></div><div class="mole-grid" id="moleGrid" hidden></div></div>
-<div class="game-controls" id="gameControls"></div><div class="hint" id="hint">Use the controls to play.</div></div></div>
-<script>
-(()=>{
-'use strict';
-const $=s=>document.querySelector(s), modal=$('#modal'),canvas=$('#canvas'),ctx=canvas.getContext('2d'),stage=$('#stage');
-let active=null,raf=0,lastFrame=0,game=null,paused=false,finished=false,difficulty=1,score=0,best=0;
-const colors=['#35e6ff','#ff62c8','#a879ff','#ffd166','#75f0a5'];
-const safeStore={get(k){try{return Number(localStorage.getItem('gz-'+k))||0}catch(_){return 0}},set(k,v){try{localStorage.setItem('gz-'+k,String(v))}catch(_){}}};
-function setScore(v){score=v;$('#score').textContent=v;if(active){best=Math.max(best,safeStore.get(active));$('#best').textContent=best;if(v>best){best=v;safeStore.set(active,best)}}}
-function setMessage(title,text,button='Start game'){ $('#messageTitle').textContent=title;$('#messageText').textContent=text;$('#startBtn').textContent=button;$('#message').classList.remove('hidden')}
-function hideMessage(){$('#message').classList.add('hidden')}
-function setCanvasSize(w,h){canvas.width=w;canvas.height=h}
-function clearControls(){ $('#gameControls').innerHTML='';$('#moleGrid').hidden=true;canvas.hidden=false;$('#timeStat').hidden=true;$('#pauseBtn').hidden=true;$('#bestStat').hidden=false}
-function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0;lastFrame=0}
-function cleanup(){stopLoop();if(game&&game.cleanup)game.cleanup();game=null;active=null;paused=false;finished=false;clearControls()}
-function loop(t){if(!active||paused||!game||!game.update)return;const dt=Math.min(40,t-(lastFrame||t));lastFrame=t;game.update(dt,t);if(game.render)game.render();if(active&&!paused)raf=requestAnimationFrame(loop)}
-function startLoop(){stopLoop();lastFrame=0;raf=requestAnimationFrame(loop)}
-function showGame(id){cleanup();active=id;finished=false;difficulty=Number($('#difficulty').value);setScore(0);best=safeStore.get(id);$('#best').textContent=best;$('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#pauseBtn').hidden=true;$('#restartBtn').hidden=false;
-const titles={snake:'🐍 Snake',mole:'🔨 Hit the Mole',cube:'🧊 Cube Tower',hex:'⬡ Hextris'};$('#gameTitle').textContent=titles[id];if(id==='snake')game=createSnake();if(id==='mole')game=createMole();if(id==='cube')game=createCube();if(id==='hex')game=createHex();if(game.setup)game.setup();setMessage('Ready?',game.instructions||'Press start when you are ready.');}
-function closeGame(){cleanup();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-function start(){if(!game)return;if(game.start)game.start();hideMessage();paused=false;$('#pauseBtn').hidden=!game.canPause;$('#pauseBtn').textContent='Pause';if(game.update)startLoop()}
-function restart(){if(!active)return;const id=active;showGame(id)}
-function togglePause(){if(!game||!game.canPause)return;paused=!paused;$('#pauseBtn').textContent=paused?'Resume':'Pause';if(paused)setMessage('Paused','Take a breather. Resume when ready.','Resume');else{hideMessage();startLoop()}}
-$('#startBtn').addEventListener('click',()=>{if(finished){const id=active;showGame(id);start()}else if(paused)togglePause();else start()});$('#closeGame').addEventListener('click',closeGame);modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});$('#restartBtn').addEventListener('click',restart);$('#pauseBtn').addEventListener('click',togglePause);
-$('#difficulty').addEventListener('change',()=>{difficulty=Number($('#difficulty').value);if(active)restart()});
-document.addEventListener('keydown',e=>{if(!active||!game)return;const tag=document.activeElement?.tagName;if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d','W','A','S','D'].includes(e.key)){if(!['snake','cube','hex'].includes(active))return;e.preventDefault();if(e.key===' '&&active==='cube'){game.action&&game.action();return}game.key&&game.key(e.key)}if(e.key==='Escape')closeGame()});
-$('#gameCards').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)showGame(b.dataset.game)});
-$('#year').textContent=new Date().getFullYear();
-let filter='all';function filterCards(){const q=$('#search').value.trim().toLowerCase();let n=0;document.querySelectorAll('.game-card').forEach(c=>{const haystack=(c.dataset.name+' '+c.textContent).toLowerCase();const ok=(filter==='all'||c.dataset.category===filter)&&haystack.includes(q);c.style.display=ok?'flex':'none';if(ok)n++});$('#empty').style.display=n?'none':'block'}
-$('#search').addEventListener('input',filterCards);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;filterCards()}));
-function button(label,fn){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.addEventListener('click',fn);$('#gameControls').append(b);return b}
-function touchPad(fn){const pad=document.createElement('div');pad.className='control-pad';[['↑','up','up'],['←','left','left'],['↓','down','down'],['→','right','right']].forEach(([t,c,k])=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',()=>fn(k));pad.append(b)});$('#gameControls').append(pad)}
-function endGame(title='Game over',text='Nice try! Restart to play again.'){stopLoop();finished=true;paused=true;$('#pauseBtn').hidden=true;setMessage(title,text,'Play again')}
+          </div>
 
-/* SNAKE */
-function createSnake(){const size=20,cell=20;let snake,dir,next,food,tick=0,interval=150,dead=false,started=false;
-function placeFood(){const free=[];for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!snake.some(s=>s.x===x&&s.y===y))free.push({x,y});if(!free.length){dead=true;endGame('You filled the board!',`Final score: ${score}. Perfect run.`);return}food=free[Math.floor(Math.random()*free.length)]}
-function reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};next={...dir};placeFood();tick=0;interval=150/difficulty;dead=false;started=false;setScore(0);setCanvasSize(400,400)}
-function turn(k){const map={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};const d=map[k];if(d&&!(d.x===-dir.x&&d.y===-dir.y))next=d}
-function key(k){turn(({ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[k])}
-function step(){dir=next;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};const eating=h.x===food.x&&h.y===food.y;const body=snake.slice(0,eating?snake.length:snake.length-1);if(h.x<0||h.y<0||h.x>=size||h.y>=size||body.some(s=>s.x===h.x&&s.y===h.y)){dead=true;endGame('Game over',`Final score: ${score}. Your best: ${best}.`);return}snake.unshift(h);if(eating){setScore(score+10);interval=Math.max(58,interval*.94);placeFood()}else snake.pop()}
-return{instructions:'Use arrow keys or WASD. On mobile, use the direction pad.',canPause:true,setup(){reset();touchPad(turn)},start(){if(dead)reset();started=true;paused=false;},key,update(dt){if(!started||dead)return;tick+=dt;if(tick>=interval){tick%=interval;step()}},render(){ctx.fillStyle='#080d1a';ctx.fillRect(0,0,400,400);ctx.strokeStyle='rgba(100,140,200,.08)';for(let i=0;i<=20;i++){ctx.beginPath();ctx.moveTo(i*20,0);ctx.lineTo(i*20,400);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*20);ctx.lineTo(400,i*20);ctx.stroke()}ctx.fillStyle='#ff62c8';ctx.shadowColor='#ff62c8';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(food.x*20+10,food.y*20+10,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;snake.forEach((s,i)=>{ctx.fillStyle=i?'#239dbb':'#35e6ff';ctx.beginPath();ctx.roundRect(s.x*20+2,s.y*20+2,16,16,5);ctx.fill()})},cleanup(){}}}
+          <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Previous Featured Game">&#10094;</button>
+          <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Next Featured Game">&#10095;</button>
 
-/* HIT THE MOLE */
-function createMole(){let scoreLocal=0,time=30,elapsed=0,spawn=0,activeHole=-1,round=0,running=false,over=false,holes=[];
-function draw(){holes.forEach((b,i)=>{b.classList.toggle('mole',i===activeHole)})}
-function choose(){let n=Math.floor(Math.random()*9);if(n===activeHole)n=(n+1+Math.floor(Math.random()*8))%9;activeHole=n;draw()}
-function finish(){running=false;over=true;endGame('Time is up!',`You scored ${scoreLocal} points.`, 'Play again')}
-function reset(){scoreLocal=0;time=30;elapsed=0;spawn=0;activeHole=-1;round=0;running=false;over=false;setScore(0);$('#timeStat').hidden=false;$('#time').textContent='30';$('#bestStat').hidden=true;canvas.hidden=true;const grid=$('#moleGrid');grid.hidden=false;grid.innerHTML='';holes=[];for(let i=0;i<9;i++){const b=document.createElement('button');b.className='hole';b.setAttribute('aria-label','Hole '+(i+1));b.addEventListener('click',()=>{if(running&&i===activeHole){scoreLocal+=10;setScore(scoreLocal);activeHole=-1;draw();round++}});grid.append(b);holes.push(b)}}
-return{instructions:'Tap the mole as soon as it appears. You have 30 seconds.',canPause:false,setup(){reset()},start(){if(over)reset();running=true;paused=false;choose()},update(dt){if(!running)return;elapsed+=dt;spawn+=dt;time=Math.max(0,30-elapsed/1000);$('#time').textContent=time.toFixed(1);const delay=Math.max(430,1050-round*18)/difficulty;if(spawn>=delay){spawn=0;choose()}if(elapsed>=30000)finish()},render(){},cleanup(){holes.forEach(b=>b.replaceWith(b.cloneNode(false)))}}}
+          <div class="carousel-dots" id="carouselDots">
+            <button type="button" class="carousel-dot active" data-slide="0" aria-label="Slide 1: Minecraft"></button>
+            <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2: Blood Strike"></button>
+          </div>
+        </div>
+      </div>
 
-/* CUBE TOWER */
-function createCube(){let blocks=[],moving=null,dir=1,speed=150,dead=false,started=false,offset=0;
-function reset(){blocks=[{x:120,w:280,y:440}];moving={x:20,w:280,y:408};dir=1;speed=150*difficulty;dead=false;started=false;offset=0;setScore(0);setCanvasSize(520,520)}
-function drop(){if(!started||dead||!moving)return;const prev=blocks[blocks.length-1],left=Math.max(prev.x,moving.x),right=Math.min(prev.x+prev.w,moving.x+moving.w),w=right-left;if(w<=5){dead=true;endGame('Tower collapsed',`You reached ${score} blocks. Try a steadier drop.`);return}blocks.push({x:left,w,y:prev.y-32});setScore(score+1);moving={x:dir>0?-moving.w:520,y:prev.y-64,w};speed=Math.min(430,speed+9);if(blocks.length>10)offset+=32}
-function render(){ctx.fillStyle='#080d1a';ctx.fillRect(0,0,520,520);ctx.strokeStyle='rgba(100,140,200,.08)';for(let y=0;y<520;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(520,y);ctx.stroke()}ctx.save();ctx.translate(0,offset);blocks.forEach((b,i)=>{ctx.fillStyle=colors[i%colors.length];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=12;ctx.fillRect(b.x,b.y,b.w,30);ctx.shadowBlur=0;ctx.strokeStyle='#ffffff55';ctx.strokeRect(b.x,b.y,b.w,30)});if(moving){ctx.fillStyle='#35e6ff';ctx.shadowColor='#35e6ff';ctx.shadowBlur=15;ctx.fillRect(moving.x,moving.y,moving.w,30)}ctx.restore()}
-return{instructions:'Tap anywhere in the game or press Space to drop the moving block.',canPause:true,setup(){reset();button('DROP BLOCK',drop)},start(){if(dead)reset();started=true;paused=false},action:drop,key(k){},update(dt){if(!started||dead||!moving)return;moving.x+=dir*speed*dt/1000;if(moving.x+moving.w>=520){moving.x=520-moving.w;dir=-1}else if(moving.x<=0){moving.x=0;dir=1}},render,cleanup(){}}}
+      <!-- Game Library Grid -->
+      <section aria-label="Game Library">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Game Library</h2>
+            <p class="section-subtitle">Play browser arcade classics directly or inspect detailed game profiles</p>
+          </div>
+        </div>
 
-/* HEXTRIS-LIKE SIX-LANE MATCH PUZZLE */
-function createHex(){
-  let pieces=[],spawn=0,fallSpeed=42,started=false,dead=false,activeLane=0;
-  const center={x:260,y:255},radius=82,tileSize=24,slotGap=27;
-  const innerSlot=radius+18,outerLimit=235,maxPerLane=6;
-  const colorsHex=['#35e6ff','#ff62c8','#a879ff','#ffd166'];
+        <div class="games-grid">
+          
+          <!-- 1. Snake -->
+          <article class="game-card">
+            <div class="card-media">
+              <canvas id="thumb-snake" width="320" height="180" aria-label="Snake preview"></canvas>
+              <span class="card-badge">Arcade</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Snake</h3>
+              <p class="card-desc">
+                Guide the neon serpent across the grid, collect energy orbs to grow longer, and avoid crashing into walls or your own tail.
+              </p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" data-open-game="snake">Play &amp; Details</button>
+              </div>
+            </div>
+          </article>
 
-  function lanePoint(lane,dist){
-    const a=lane*Math.PI/3-Math.PI/2;
-    return{x:center.x+Math.cos(a)*dist,y:center.y+Math.sin(a)*dist};
-  }
-  function lanePieces(lane){
-    return pieces.filter(p=>p.lane===lane).sort((a,b)=>a.dist-b.dist||a.order-b.order);
-  }
-  function reset(){
-    pieces=[];spawn=0;fallSpeed=42*difficulty;started=false;dead=false;activeLane=0;
-    setScore(0);setCanvasSize(520,520);
-  }
-  function rotate(direction){if(started&&!dead)activeLane=(activeLane+direction+6)%6;}
-  function spawnPiece(){
-    const stack=lanePieces(activeLane);
-    if(stack.length>=maxPerLane){dead=true;endGame('Hexagon overflow',`Final score: ${score}. A lane filled up.`);return false;}
-    // Keep a full tile gap at the outer entrance; never spawn on top of another tile.
-    if(stack.length&&stack[stack.length-1].dist>outerLimit-slotGap)return false;
-    const order=pieces.reduce((n,p)=>Math.max(n,p.order+1),0);
-    pieces.push({lane:activeLane,color:Math.floor(Math.random()*colorsHex.length),dist:outerLimit,order});
-    return true;
-  }
-  function settlePieces(dt){
-    const movement=fallSpeed*dt/1000;
-    for(let lane=0;lane<6;lane++){
-      const stack=lanePieces(lane);
-      let previous=innerSlot-slotGap;
-      for(const piece of stack){
-        // A block can never pass the inner block or overlap it, even during movement.
-        piece.dist=Math.max(piece.dist-movement,previous+slotGap,innerSlot);
-        previous=piece.dist;
-      }
-    }
-  }
-  function clearMatches(){
-    const remove=new Set();
-    for(let lane=0;lane<6;lane++){
-      const stack=lanePieces(lane);
-      let run=[];
-      const flush=()=>{
-        if(run.length>=3&&run.every(p=>p.dist<=innerSlot+(stack.indexOf(p))*slotGap+0.5))run.forEach(p=>remove.add(p));
-        run=[];
-      };
-      for(const piece of stack){
-        if(!run.length||run[run.length-1].color===piece.color)run.push(piece);
-        else{flush();run=[piece];}
-      }
-      flush();
-    }
-    if(remove.size){pieces=pieces.filter(p=>!remove.has(p));setScore(score+remove.size*10);}
-  }
-  function render(){
-    ctx.fillStyle='#080d1a';ctx.fillRect(0,0,520,520);
-    for(let lane=0;lane<6;lane++){
-      const a=lane*Math.PI/3-Math.PI/2,selected=lane===activeLane;
-      ctx.strokeStyle=selected?'rgba(53,230,255,.9)':'rgba(120,150,220,.22)';
-      ctx.lineWidth=selected?4:2;ctx.beginPath();
-      ctx.moveTo(center.x+Math.cos(a)*radius,center.y+Math.sin(a)*radius);
-      ctx.lineTo(center.x+Math.cos(a)*outerLimit,center.y+Math.sin(a)*outerLimit);ctx.stroke();
-    }
-    ctx.save();ctx.translate(center.x,center.y);ctx.beginPath();
-    for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2,x=Math.cos(a)*radius,y=Math.sin(a)*radius;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
-    ctx.closePath();ctx.fillStyle='#17213b';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#35e6ff';ctx.stroke();ctx.restore();
-    pieces.forEach(piece=>{
-      const point=lanePoint(piece.lane,piece.dist);ctx.fillStyle=colorsHex[piece.color];
-      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.beginPath();
-      ctx.roundRect(point.x-tileSize/2,point.y-tileSize/2,tileSize,tileSize,6);ctx.fill();ctx.shadowBlur=0;
-    });
-    ctx.fillStyle='#9ca8c7';ctx.font='13px system-ui';ctx.textAlign='center';
-    ctx.fillText(`NEXT BLOCK LANE · ${activeLane+1}`,center.x,492);
-  }
-  return{
-    instructions:'Use ◀ / ▶ or the arrow keys to select a lane for the next block. Blocks travel inward and stack without overlapping. Match 3 or more adjacent settled blocks of the same color. A lane holds up to 6 blocks.',
-    canPause:true,
-    setup(){reset();button('◀ Rotate',()=>rotate(-1));button('Rotate ▶',()=>rotate(1));},
-    start(){if(dead)reset();started=true;dead=false;paused=false;},
-    key(key){if(key==='ArrowLeft'||key==='a'||key==='A')rotate(-1);if(key==='ArrowRight'||key==='d'||key==='D')rotate(1);},
-    update(dt){
-      if(!started||dead)return;
-      spawn+=dt;fallSpeed=(42+Math.min(score,300)*0.12)*difficulty;
-      const spawnDelay=Math.max(650,1120-Math.min(score,300)*1.1);
-      if(spawn>=spawnDelay){if(spawnPiece())spawn=0;else if(dead)return;else spawn=spawnDelay-120;}
-      settlePieces(dt);clearMatches();
-      if(pieces.some(p=>p.dist>outerLimit+tileSize/2)){dead=true;endGame('Hexagon overflow',`Final score: ${score}. A lane filled up.`);}
-    },
-    render,cleanup(){}
-  };
-}
-})();
-</script>
+          <!-- 2. Hit the Mole -->
+          <article class="game-card">
+            <div class="card-media">
+              <canvas id="thumb-mole" width="320" height="180" aria-label="Hit the Mole preview"></canvas>
+              <span class="card-badge">Reflex</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Hit the Mole</h3>
+              <p class="card-desc">
+                Test your reaction speed in this fast-paced reflex challenge. Tap or click popping moles before time runs out to rack up high combos.
+              </p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" data-open-game="mole">Play &amp; Details</button>
+              </div>
+            </div>
+          </article>
 
-<script>
-(() => {
-  const openButton = document.getElementById('openMinecraft');
-  const closeButton = document.getElementById('closeMinecraft');
-  const detail = document.getElementById('minecraftDetail');
+          <!-- 3. Cube Tower -->
+          <article class="game-card">
+            <div class="card-media">
+              <canvas id="thumb-tower" width="320" height="180" aria-label="Cube Tower preview"></canvas>
+              <span class="card-badge">Precision</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Cube Tower</h3>
+              <p class="card-desc">
+                Stack sliding neon blocks with pinpoint timing. Any overhang gets sliced away—build the tallest skyscraper before running out of platform.
+              </p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" data-open-game="tower">Play &amp; Details</button>
+              </div>
+            </div>
+          </article>
 
-  if (!openButton || !closeButton || !detail) return;
+          <!-- 4. Minecraft -->
+          <article class="game-card">
+            <div class="card-media">
+              <img src="minecraft.jpg" alt="Minecraft cover artwork" data-fallback-title="Minecraft" />
+              <span class="card-badge featured-tag">Sandbox</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Minecraft</h3>
+              <p class="card-desc">
+                An expansive open-world sandbox where you explore infinite terrain, mine raw materials, craft tools, and construct anything you imagine.
+              </p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary" data-open-game="minecraft">View Game Details</button>
+              </div>
+            </div>
+          </article>
 
-  const fallbackImage = img => { img.hidden = true; img.parentElement.classList.add('image-missing'); };
-  document.querySelectorAll('.library-art img,.library-hero img').forEach(img => {
-    img.addEventListener('error', () => fallbackImage(img), { once: true });
-    if (img.complete && img.naturalWidth === 0) fallbackImage(img);
-  });
-  const avatar = document.querySelector('.dev img');
-  if (avatar) {
-    avatar.addEventListener('error', () => fallbackImage(avatar), { once: true });
-    if (avatar.complete && avatar.naturalWidth === 0) fallbackImage(avatar);
-  }
-  const previousFocus = () => openButton;
+          <!-- 5. Blood Strike -->
+          <article class="game-card">
+            <div class="card-media">
+              <img src="Bloodstrike.jpg" alt="Blood Strike cover artwork" data-fallback-title="Blood Strike" />
+              <span class="card-badge featured-tag">Action FPS</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Blood Strike</h3>
+              <p class="card-desc">
+                A high-octane tactical first-person shooter combining fluid movement, distinct Striker abilities, and intense squad-based Battle Royale matches.
+              </p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary" data-open-game="bloodstrike">View Game Details</button>
+              </div>
+            </div>
+          </article>
 
-  function openMinecraftDetails() {
-    detail.classList.add('open');
-    detail.setAttribute('aria-hidden', 'false');
-    openButton.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-    closeButton.focus();
-  }
+        </div>
+      </section>
+    </section>
 
-  function closeMinecraftDetails() {
-    detail.classList.remove('open');
-    detail.setAttribute('aria-hidden', 'true');
-    openButton.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-    openButton.focus();
-  }
+    <!-- GAME DETAILS / PLAYABLE VIEW -->
+    <section id="view-game-detail" class="view-section" aria-label="Game Details">
+      <div class="back-bar">
+        <button type="button" class="btn btn-secondary" id="backToLibraryBtn">&larr; Back to Game Library</button>
+        <span class="section-subtitle" id="detailBreadcrumb">Game Library / Details</span>
+      </div>
 
-  openButton.addEventListener('click', event => {
-    event.preventDefault();
-    openMinecraftDetails();
-  });
+      <!-- Minecraft Details -->
+      <div id="detail-minecraft" class="detail-container game-detail-panel" style="display: none;">
+        <div class="detail-hero">
+          <img src="minecraft.jpg" alt="Minecraft gameplay and world" data-fallback-title="Minecraft" />
+        </div>
+        <div class="detail-content">
+          <div class="detail-header">
+            <div>
+              <h1 class="detail-title">Minecraft</h1>
+              <div class="detail-meta">
+                <span class="meta-pill">Sandbox</span>
+                <span class="meta-pill">Open-World Survival</span>
+                <span class="meta-pill">Creative Building</span>
+                <span class="meta-pill">Singleplayer &amp; Multiplayer</span>
+              </div>
+            </div>
+          </div>
 
-  closeButton.addEventListener('click', event => {
-    event.preventDefault();
-    closeMinecraftDetails();
-  });
+          <div class="detail-article">
+            <p>
+              <strong>Minecraft</strong> is a landmark open-world sandbox game set in a procedurally generated universe composed entirely of three-dimensional blocks. Dropped into an expansive landscape with no predetermined script or mandatory objectives, players are given complete freedom to shape their environment, chart their own adventures, and interact with a living, dynamic ecosystem.
+            </p>
 
-  detail.addEventListener('click', event => {
-    if (event.target === detail) closeMinecraftDetails();
-  });
+            <h3>Infinite Open World &amp; Exploration</h3>
+            <p>
+              Every world generated in Minecraft spans millions of blocks across diverse biomes—including lush oak forests, towering snow-capped mountains, arid deserts, deep ocean trenches, and sprawling underground cavern systems. Beyond the Overworld, brave explorers can construct portals to enter the fiery, hazardous <strong>Nether</strong> or journey to the mysterious floating islands of <strong>The End</strong> to confront formidable bosses and uncover rare treasures.
+            </p>
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && detail.classList.contains('open')) {
-      closeMinecraftDetails();
-    }
-  });
-})();
-</script>
+            <h3>Building Mechanics &amp; Redstone Engineering</h3>
+            <p>
+              At the heart of Minecraft lies its intuitive block-placement and crafting system. Players harvest wood, stone, ores, and rare minerals to refine into hundreds of distinct building materials, tools, and decorative items. Beyond architecture—ranging from cozy survival shelters to sprawling medieval cities—advanced players can harness <strong>Redstone</strong>, an in-game electrical logic system used to build automated farms, hidden piston doors, railway networks, and functional mechanical contraptions.
+            </p>
 
-</body></html>
+            <div class="feature-grid">
+              <div class="feature-box">
+                <strong>Survival Mode</strong>
+                <p>Gather resources, manage hunger and health, craft armor and weapons, and defend against nocturnal mobs like Creepers, Skeletons, and Endermen.</p>
+              </div>
+              <div class="feature-box">
+                <strong>Creative Mode</strong>
+                <p>Unlock unlimited access to every block and item in the game, complete with flight capabilities to focus purely on large-scale architecture and art.</p>
+              </div>
+              <div class="feature-box">
+                <strong>Multiplayer &amp; Servers</strong>
+                <p>Collaborate on shared survival worlds with friends or join community servers offering custom mini-games, economy realms, and competitive arenas.</p>
+              </div>
+            </div>
+
+            <h3>Overall Gameplay Experience</h3>
+            <p>
+              Whether you prefer peaceful architectural design, deep underground mining expeditions, technical automation, or cooperative survival challenges, Minecraft adapts seamlessly to your playstyle. Its timeless visual charm, atmospheric soundtrack, and boundless replayability make it a cornerstone title in modern gaming.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blood Strike Details -->
+      <div id="detail-bloodstrike" class="detail-container game-detail-panel" style="display: none;">
+        <div class="detail-hero">
+          <img src="Bloodstrike.jpg" alt="Blood Strike tactical combat" data-fallback-title="Blood Strike" />
+        </div>
+        <div class="detail-content">
+          <div class="detail-header">
+            <div>
+              <h1 class="detail-title">Blood Strike</h1>
+              <div class="detail-meta">
+                <span class="meta-pill">Tactical First-Person Shooter</span>
+                <span class="meta-pill">Hero Shooter</span>
+                <span class="meta-pill">Battle Royale &amp; Squad Arena</span>
+                <span class="meta-pill">High-Speed Combat</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-article">
+            <p>
+              <strong>Blood Strike</strong> is a fast-paced, tactical first-person shooter engineered for fluid gunplay, responsive movement, and intense multiplayer firefights. Built to deliver high frame rates and crisp controls across both mobile and desktop platforms, the game blends classic Battle Royale tension with hero-based tactical abilities and rapid respawn mechanics.
+            </p>
+
+            <h3>High-Mobility Gameplay &amp; Gunplay</h3>
+            <p>
+              Unlike slow-paced tactical shooters, Blood Strike emphasizes continuous momentum. Players can sprint, slide, vault, zipline, and parachute seamlessly across vertical urban maps to flank opponents or disengage from crossfire. Weapons feature deep customization through attachments, allowing players to tailor recoil control, ADS speed, magazine capacity, and optic clarity to fit close-quarters rushing or long-range precision engagements.
+            </p>
+
+            <h3>Characters (Strikers) &amp; Tactical Abilities</h3>
+            <p>
+              Before deploying into a match, players select from a roster of specialized operatives known as <strong>Strikers</strong>, each equipped with unique active and passive abilities that shift the flow of battle:
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature-box">
+                <strong>Assault &amp; Entry Strikers</strong>
+                <p>Characters like Ethan and Emma provide deployable energy barriers, speed boosts, or combat drones that allow squads to breach fortified positions aggressively.</p>
+              </div>
+              <div class="feature-box">
+                <strong>Recon &amp; Intel Specialists</strong>
+                <p>Operatives such as Hank and Nova deploy radar pulses, tracking darts, and automated turrets to reveal enemy rotations and lock down chokepoints.</p>
+              </div>
+              <div class="feature-box">
+                <strong>Support &amp; Disruption</strong>
+                <p>Tactical specialists deliver smoke screens, area-denial gas, and rapid healing fields to sustain teammates during chaotic endgame circles.</p>
+              </div>
+            </div>
+
+            <h3>Available Game Modes &amp; Experience</h3>
+            <p>
+              Blood Strike offers multiple competitive formats to suit different session lengths. In <strong>Battle Royale</strong>, squads drop into sprawling combat zones, scavenge cash to call in custom loadout drops, and utilize teammate redeployment stations to stay in the fight until the final zone closes. For non-stop close-range action, <strong>Squad Fight</strong> pits two teams against each other in round-based tactical elimination matches, while <strong>Hot Zone</strong> challenges teams to capture and defend shifting control points.
+            </p>
+            <p>
+              With tight hit registration, instant tactical feedback, and synergistic Striker combinations, Blood Strike rewards both sharp mechanical aim and coordinated team strategy.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snake Playable & Details -->
+      <div id="detail-snake" class="detail-container game-detail-panel" style="display: none;">
+        <div class="detail-content">
+          <div class="detail-header">
+            <div>
+              <h1 class="detail-title">Snake</h1>
+              <div class="detail-meta">
+                <span class="meta-pill">Classic Arcade</span>
+                <span class="meta-pill">Keyboard &amp; Touch D-Pad / Swipe</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arcade-stage">
+            <div class="hud-bar">
+              <div class="hud-item"><span>Score</span><strong id="snakeScore">0</strong></div>
+              <div class="hud-item"><span>Best Score</span><strong id="snakeBest">0</strong></div>
+              <button type="button" class="btn btn-secondary" id="snakeRestartBtn" style="flex:0;">Restart</button>
+            </div>
+
+            <div class="canvas-frame" id="snakeCanvasWrap">
+              <canvas id="snakeCanvas" width="400" height="400"></canvas>
+              <div class="game-overlay" id="snakeOverlay">
+                <h3 id="snakeOverlayTitle">Neon Snake</h3>
+                <p id="snakeOverlayMsg">Use Arrow Keys, WASD, swipe on the board, or use the D-Pad below to steer.</p>
+                <button type="button" class="btn btn-primary" id="snakeStartBtn" style="flex:0; padding: 0.75rem 1.75rem;">Start Game</button>
+              </div>
+            </div>
+
+            <div class="dpad-controls" aria-label="Snake Touch Controls">
+              <button type="button" class="dpad-btn dpad-up" data-dir="UP" aria-label="Move Up">&#9650;</button>
+              <button type="button" class="dpad-btn dpad-left" data-dir="LEFT" aria-label="Move Left">&#9664;</button>
+              <button type="button" class="dpad-btn dpad-down" data-dir="DOWN" aria-label="Move Down">&#9660;</button>
+              <button type="button" class="dpad-btn dpad-right" data-dir="RIGHT" aria-label="Move Right">&#9654;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hit the Mole Playable & Details -->
+      <div id="detail-mole" class="detail-container game-detail-panel" style="display: none;">
+        <div class="detail-content">
+          <div class="detail-header">
+            <div>
+              <h1 class="detail-title">Hit the Mole</h1>
+              <div class="detail-meta">
+                <span class="meta-pill">Reflex Arcade</span>
+                <span class="meta-pill">Tap / Click Controls</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arcade-stage">
+            <div class="hud-bar">
+              <div class="hud-item"><span>Score</span><strong id="moleScore">0</strong></div>
+              <div class="hud-item"><span>Time Left</span><strong id="moleTime">30s</strong></div>
+              <div class="hud-item"><span>Best</span><strong id="moleBest">0</strong></div>
+              <button type="button" class="btn btn-secondary" id="moleRestartBtn" style="flex:0;">Restart</button>
+            </div>
+
+            <div class="mole-board" id="moleBoard">
+              <div class="mole-hole" data-hole="0"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="1"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="2"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="3"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="4"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="5"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="6"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="7"><span class="mole-sprite">&#128057;</span></div>
+              <div class="mole-hole" data-hole="8"><span class="mole-sprite">&#128057;</span></div>
+
+              <div class="game-overlay" id="moleOverlay">
+                <h3 id="moleOverlayTitle">Hit the Mole</h3>
+                <p id="moleOverlayMsg">Tap or click each mole as soon as it pops out of a burrow before the 30-second timer ends!</p>
+                <button type="button" class="btn btn-primary" id="moleStartBtn" style="flex:0; padding: 0.75rem 1.75rem;">Start Round</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cube Tower Playable & Details -->
+      <div id="detail-tower" class="detail-container game-detail-panel" style="display: none;">
+        <div class="detail-content">
+          <div class="detail-header">
+            <div>
+              <h1 class="detail-title">Cube Tower</h1>
+              <div class="detail-meta">
+                <span class="meta-pill">Timing &amp; Precision</span>
+                <span class="meta-pill">Tap / Click / Spacebar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arcade-stage">
+            <div class="hud-bar">
+              <div class="hud-item"><span>Height</span><strong id="towerScore">0</strong></div>
+              <div class="hud-item"><span>Best Height</span><strong id="towerBest">0</strong></div>
+              <button type="button" class="btn btn-secondary" id="towerRestartBtn" style="flex:0;">Restart</button>
+            </div>
+
+            <div class="canvas-frame" id="towerCanvasWrap">
+              <canvas id="towerCanvas" width="400" height="400"></canvas>
+              <div class="game-overlay" id="towerOverlay">
+                <h3 id="towerOverlayTitle">Cube Tower</h3>
+                <p id="towerOverlayMsg">Tap the screen, click, or press Spacebar to drop each sliding block directly on top of the stack.</p>
+                <button type="button" class="btn btn-primary" id="towerStartBtn" style="flex:0; padding: 0.75rem 1.75rem;">Start Stacking</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DEVELOPER INFORMATION VIEW -->
+    <section id="view-developer" class="view-section" aria-label="Developer Information">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Developer Information</h2>
+          <p class="section-subtitle">Creator profile and project overview for 𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="devBackHomeBtn" style="flex:0;">&larr; Back to Games</button>
+      </div>
+
+      <div class="dev-card">
+        <div class="dev-avatar-wrap">
+          <img src="avatar.jpg" alt="Developer Profile Avatar" data-fallback-title="Developer Avatar" />
+        </div>
+
+        <div class="dev-info">
+          <h2>Developer Profile</h2>
+          <span class="dev-role">Creator &amp; Maintainer of 𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏</span>
+
+          <div class="dev-bio">
+            <p>
+              Welcome to <strong>𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏</strong>. This platform is designed and built with a focus on clean web engineering, responsive layouts, and accessible browser gaming experiences across both desktop and mobile screens.
+            </p>
+            <p>
+              <em>[Developer Bio Placeholder — Personal introduction, background, and custom creator notes can be added here.]</em>
+            </p>
+          </div>
+
+          <div class="dev-project-box">
+            <h3>About the 𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏 Project</h3>
+            <p>
+              𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏 is a lightweight, zero-dependency gaming portal crafted with pure HTML5, CSS3, and vanilla JavaScript. Engineered for instant loading and full static hosting compatibility on GitHub Pages, it brings together interactive arcade mini-games alongside dedicated spotlight profiles for major titles.
+            </p>
+          </div>
+
+          <div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem; font-weight: 600;">
+              Social &amp; Contact Links (Placeholders)
+            </p>
+            <div class="social-placeholders">
+              <span class="social-chip">&#128279; GitHub: [Link Not Provided]</span>
+              <span class="social-chip">&#128279; X / Twitter: [Link Not Provided]</span>
+              <span class="social-chip">&#128279; Instagram: [Link Not Provided]</span>
+              <span class="social-chip">&#9993; Contact: [Email Not Provided]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="currentYear"></span> <strong>𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏</strong>. Built for smooth gaming on desktop &amp; mobile.</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. IMAGE FALLBACK HANDLER (Graceful missing image support)
+      ========================================================= */
+      function applyImageFallback(imgElement) {
+        if (!imgElement || imgElement.dataset.fallbackApplied === "true") return;
+        imgElement.dataset.fallbackApplied = "true";
+
+        const title = imgElement.dataset.fallbackTitle || imgElement.alt || "Image Preview";
+        const fallbackDiv = document.createElement("div");
+        fallbackDiv.className = "img-fallback";
+        fallbackDiv.setAttribute("role", "img");
+        fallbackDiv.setAttribute("aria-label", title);
+
+        const icon = document.createElement("div");
+        icon.className = "img-fallback-icon";
+        icon.textContent = title.toLowerCase().includes("avatar") ? "👤" : "🎮";
+
+        const label = document.createElement("div");
+        label.className = "img-fallback-label";
+        label.textContent = title;
+
+        const sub = document.createElement("div");
+        sub.className = "img-fallback-sub";
+        sub.textContent = "Place " + imgElement.getAttribute("src") + " in the root folder";
+
+        fallbackDiv.appendChild(icon);
+        fallbackDiv.
