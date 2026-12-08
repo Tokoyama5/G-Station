@@ -16,7 +16,7 @@
 .library-detail{position:fixed;inset:0;z-index:30;background:rgba(4,6,14,.96);backdrop-filter:blur(12px);display:none;overflow:auto;padding:16px}.library-detail.open{display:block}
 .library-detail-shell{width:min(900px,100%);margin:10px auto 30px;background:linear-gradient(145deg,#141c32,#0d1222);border:1px solid rgba(111,143,255,.24);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 20px 80px #0009}
 .library-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.library-detail-head h2{margin:0;font-size:clamp(1.5rem,4vw,2.2rem)}
-.library-hero{margin:18px 0 24px;min-height:210px;border-radius:16px;display:grid;place-items:center;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(104,211,118,.3),transparent 58%),linear-gradient(145deg,#182c25,#101a20);font-size:5rem}.library-hero img{width:100%;height:260px;object-fit:cover;display:block}.library-hero span{display:block;position:absolute;left:0;right:0;bottom:34px;text-align:center;text-shadow:0 2px 12px #000;font-size:.85rem;letter-spacing:.2em;color:#b6e8c0;font-weight:800}
+.library-hero{position:relative;margin:18px 0 24px;min-height:210px;border-radius:16px;display:grid;place-items:center;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(104,211,118,.3),transparent 58%),linear-gradient(145deg,#182c25,#101a20);font-size:5rem}.library-hero img{width:100%;height:260px;object-fit:cover;display:block}.library-hero span{display:block;position:absolute;left:0;right:0;bottom:34px;text-align:center;text-shadow:0 2px 12px #000;font-size:.85rem;letter-spacing:.2em;color:#b6e8c0;font-weight:800}
 .library-detail h3{margin:24px 0 8px;color:var(--cyan)}.library-detail p,.library-detail li{color:var(--muted)}.library-detail p{line-height:1.8}.library-detail ul{padding-left:22px}
 .library-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.library-links a{display:inline-block;text-decoration:none}.library-note{border:1px solid rgba(168,121,255,.25);background:rgba(168,121,255,.08);border-radius:12px;padding:12px 14px;color:#c8baff;font-size:.88rem;margin-top:18px}
 @media(max-width:600px){.library-card{grid-template-columns:1fr}.library-art{min-height:145px}.library-copy{padding:17px}.library-detail{padding:8px}.library-detail-shell{padding:14px;margin:4px auto 20px}.library-hero{min-height:150px}}
@@ -46,7 +46,7 @@
     <div class="library-art"><img src="minecraft.jpg" alt="Minecraft world artwork"></div>
     <div class="library-copy"><span class="tag">Sandbox · Adventure · Creative</span><h3>Minecraft</h3>
       <p>Explore a world made of blocks, gather resources, build anything you imagine, and create your own adventure.</p>
-      <button class="play" id="openMinecraft">Explore game</button>
+      <button type="button" class="play" id="openMinecraft" aria-controls="minecraftDetail" aria-expanded="false">Explore game</button>
     </div>
   </article>
 </section>
@@ -57,7 +57,7 @@
 
 
 <section class="library-detail" id="minecraftDetail" aria-hidden="true"><div class="library-detail-shell">
-  <div class="library-detail-head"><div><div class="eyebrow">GAME SPOTLIGHT</div><h2>Minecraft</h2></div><button class="close" id="closeMinecraft" aria-label="Close Minecraft details">×</button></div>
+  <div class="library-detail-head"><div><div class="eyebrow">GAME SPOTLIGHT</div><h2>Minecraft</h2></div><button type="button" class="close" id="closeMinecraft" aria-label="Close Minecraft details">×</button></div>
   <div class="library-hero"><img src="minecraft.jpg" alt="Minecraft world"><span>BUILD · EXPLORE · SURVIVE</span></div>
   <h3>Discover a world without limits</h3>
   <p>Minecraft is one of the world's best-known sandbox games, offering a creative experience built around exploration, construction, and adventure. Its world is made of blocks that you can break, collect, craft with, and place to shape the environment around you. You might build a small shelter in a forest, design a huge castle on a mountain, create a working farm, or plan an entire city. The way you play is up to you: there is no single route that every player has to follow.</p>
@@ -111,8 +111,8 @@ $('#gameCards').addEventListener('click',e=>{const b=e.target.closest('[data-gam
 $('#year').textContent=new Date().getFullYear();
 let filter='all';function filterCards(){const q=$('#search').value.trim().toLowerCase();let n=0;document.querySelectorAll('.game-card').forEach(c=>{const ok=(filter==='all'||c.dataset.category===filter)&&c.dataset.name.includes(q);c.style.display=ok?'flex':'none';if(ok)n++});$('#empty').style.display=n?'none':'block'}
 $('#search').addEventListener('input',filterCards);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;filterCards()}));
-function button(label,fn){const b=document.createElement('button');b.className='btn secondary';b.textContent=label;b.addEventListener('pointerdown',e=>{e.preventDefault();fn()});$('#gameControls').append(b);return b}
-function touchPad(fn){const pad=document.createElement('div');pad.className='control-pad';[['↑','up','up'],['←','left','left'],['↓','down','down'],['→','right','right']].forEach(([t,c,k])=>{const b=document.createElement('button');b.className=c;b.textContent=t;b.addEventListener('pointerdown',e=>{e.preventDefault();fn(k)});pad.append(b)});$('#gameControls').append(pad)}
+function button(label,fn){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.addEventListener('pointerdown',e=>{e.preventDefault();fn()});$('#gameControls').append(b);return b}
+function touchPad(fn){const pad=document.createElement('div');pad.className='control-pad';[['↑','up','up'],['←','left','left'],['↓','down','down'],['→','right','right']].forEach(([t,c,k])=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('pointerdown',e=>{e.preventDefault();fn(k)});pad.append(b)});$('#gameControls').append(pad)}
 function endGame(title='Game over',text='Nice try! Restart to play again.'){stopLoop();paused=true;$('#pauseBtn').hidden=true;setMessage(title,text,'Play again')}
 
 /* SNAKE */
@@ -140,14 +140,186 @@ function render(){ctx.fillStyle='#080d1a';ctx.fillRect(0,0,520,520);ctx.strokeSt
 return{instructions:'Tap anywhere in the game or press Space to drop the moving block.',canPause:true,setup(){reset();button('DROP BLOCK',drop)},start(){if(dead)reset();started=true;paused=false},action:drop,key(k){},update(dt){if(!started||dead||!moving)return;moving.x+=dir*speed*dt/1000;if(moving.x+moving.w>=520){moving.x=520-moving.w;dir=-1}else if(moving.x<=0){moving.x=0;dir=1}},render,cleanup(){}}}
 
 /* HEXTRIS-LIKE SIX-LANE MATCH PUZZLE */
-function createHex(){let pieces=[],angle=0,spawn=0,elapsed=0,fallSpeed=42,started=false,dead=false,combo=0;const center={x:260,y:255},radius=82,colorsHex=['#35e6ff','#ff62c8','#a879ff','#ffd166'];
-function lanePoint(lane,dist){const a=lane*Math.PI/3-Math.PI/2;return{x:center.x+Math.cos(a)*dist,y:center.y+Math.sin(a)*dist}}
-function reset(){pieces=[];angle=0;spawn=0;elapsed=0;fallSpeed=42*difficulty;started=false;dead=false;combo=0;setScore(0);setCanvasSize(520,520)}
-function rotate(d){if(started&&!dead)angle=(angle+d+6)%6}
-function spawnPiece(){const lane=Math.floor(Math.random()*6),color=Math.floor(Math.random()*4);pieces.push({lane,color,dist:245})}
-function countMatches(){for(let lane=0;lane<6;lane++){const near=pieces.filter(p=>p.lane===lane).sort((a,b)=>a.dist-b.dist);let run=[];for(const p of near){if(!run.length||run[run.length-1].color===p.color)run.push(p);else{if(run.length>=3){pieces=pieces.filter(x=>!run.includes(x));setScore(score+run.length*10);combo+=run.length}run=[p]}}if(run.length>=3){pieces=pieces.filter(x=>!run.includes(x));setScore(score+run.length*10);combo+=run.length}}}
-function render(){ctx.fillStyle='#080d1a';ctx.fillRect(0,0,520,520);for(let l=0;l<6;l++){const a=(l+angle)*Math.PI/3-Math.PI/2;ctx.strokeStyle='rgba(120,150,220,.22)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(center.x+Math.cos(a)*radius,center.y+Math.sin(a)*radius);ctx.lineTo(center.x+Math.cos(a)*245,center.y+Math.sin(a)*245);ctx.stroke()}ctx.save();ctx.translate(center.x,center.y);ctx.rotate(angle*Math.PI/3);ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2;const x=Math.cos(a)*radius,y=Math.sin(a)*radius;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fillStyle='#17213b';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#35e6ff';ctx.stroke();ctx.restore();pieces.forEach(p=>{const pt=lanePoint((p.lane+angle)%6,p.dist);ctx.fillStyle=colorsHex[p.color];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.beginPath();ctx.roundRect(pt.x-12,pt.y-12,24,24,6);ctx.fill();ctx.shadowBlur=0})}
-return{instructions:'Rotate with ← / → or A / D. Clear groups of three matching colors before blocks reach the center.',canPause:true,setup(){reset();button('◀ Rotate',()=>rotate(-1));button('Rotate ▶',()=>rotate(1))},start(){if(dead)reset();started=true;dead=false;paused=false;},key(k){if(k==='ArrowLeft'||k==='a'||k==='A')rotate(-1);if(k==='ArrowRight'||k==='d'||k==='D')rotate(1)},update(dt){if(!started||dead)return;elapsed+=dt;spawn+=dt;fallSpeed=(42+score*.22)*difficulty;if(spawn>Math.max(390,1050-score*2)){spawn=0;spawnPiece()}pieces.forEach(p=>p.dist-=fallSpeed*dt/1000);countMatches();if(pieces.some(p=>p.dist<radius+15)){dead=true;endGame('Hexagon overflow',`Final score: ${score}.`)}},render,cleanup(){}}}
+function createHex(){
+  let pieces=[],spawn=0,fallSpeed=42,started=false,dead=false,activeLane=0;
+  const center={x:260,y:255},radius=82,tileSize=24,slotGap=27;
+  const innerSlot=radius+18;
+  const colorsHex=['#35e6ff','#ff62c8','#a879ff','#ffd166'];
+
+  function lanePoint(lane,dist){
+    const a=lane*Math.PI/3-Math.PI/2;
+    return{x:center.x+Math.cos(a)*dist,y:center.y+Math.sin(a)*dist};
+  }
+
+  function reset(){
+    pieces=[];
+    spawn=0;
+    fallSpeed=42*difficulty;
+    started=false;
+    dead=false;
+    activeLane=0;
+    setScore(0);
+    setCanvasSize(520,520);
+  }
+
+  // Rotation selects the lane that receives the next block.
+  function rotate(direction){
+    if(started&&!dead)activeLane=(activeLane+direction+6)%6;
+  }
+
+  function spawnPiece(){
+    const color=Math.floor(Math.random()*colorsHex.length);
+    pieces.push({lane:activeLane,color,dist:245});
+  }
+
+  // Blocks move toward the center and stop behind the block ahead of them.
+  function settlePieces(dt){
+    const movement=fallSpeed*dt/1000;
+    for(let lane=0;lane<6;lane++){
+      const lanePieces=pieces
+        .filter(p=>p.lane===lane)
+        .sort((a,b)=>a.dist-b.dist);
+
+      lanePieces.forEach((piece,index)=>{
+        const stopAt=innerSlot+index*slotGap;
+        piece.dist=Math.max(stopAt,piece.dist-movement);
+      });
+    }
+  }
+
+  function clearMatches(){
+    const remove=new Set();
+
+    for(let lane=0;lane<6;lane++){
+      const lanePieces=pieces
+        .filter(p=>p.lane===lane)
+        .sort((a,b)=>a.dist-b.dist);
+
+      let run=[];
+      const flushRun=()=>{
+        if(run.length>=3)run.forEach(piece=>remove.add(piece));
+        run=[];
+      };
+
+      for(const piece of lanePieces){
+        if(run.length===0||run[run.length-1].color===piece.color){
+          run.push(piece);
+        }else{
+          flushRun();
+          run=[piece];
+        }
+      }
+      flushRun();
+    }
+
+    if(remove.size){
+      pieces=pieces.filter(piece=>!remove.has(piece));
+      setScore(score+remove.size*10);
+    }
+  }
+
+  function isFull(){
+    for(let lane=0;lane<6;lane++){
+      if(pieces.filter(piece=>piece.lane===lane).length>=6)return true;
+    }
+    return false;
+  }
+
+  function render(){
+    ctx.fillStyle='#080d1a';
+    ctx.fillRect(0,0,520,520);
+
+    // Six lanes; the highlighted lane is where the next block will appear.
+    for(let lane=0;lane<6;lane++){
+      const a=lane*Math.PI/3-Math.PI/2;
+      const selected=lane===activeLane;
+      ctx.strokeStyle=selected?'rgba(53,230,255,.9)':'rgba(120,150,220,.22)';
+      ctx.lineWidth=selected?4:2;
+      ctx.beginPath();
+      ctx.moveTo(center.x+Math.cos(a)*radius,center.y+Math.sin(a)*radius);
+      ctx.lineTo(center.x+Math.cos(a)*245,center.y+Math.sin(a)*245);
+      ctx.stroke();
+    }
+
+    // Center hexagon.
+    ctx.save();
+    ctx.translate(center.x,center.y);
+    ctx.beginPath();
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3-Math.PI/2;
+      const x=Math.cos(a)*radius,y=Math.sin(a)*radius;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.fillStyle='#17213b';
+    ctx.fill();
+    ctx.lineWidth=5;
+    ctx.strokeStyle='#35e6ff';
+    ctx.stroke();
+    ctx.restore();
+
+    // Incoming and stacked blocks.
+    pieces.forEach(piece=>{
+      const point=lanePoint(piece.lane,piece.dist);
+      ctx.fillStyle=colorsHex[piece.color];
+      ctx.shadowColor=ctx.fillStyle;
+      ctx.shadowBlur=13;
+      ctx.beginPath();
+      ctx.roundRect(point.x-tileSize/2,point.y-tileSize/2,tileSize,tileSize,6);
+      ctx.fill();
+      ctx.shadowBlur=0;
+    });
+
+    ctx.fillStyle='#9ca8c7';
+    ctx.font='13px system-ui';
+    ctx.textAlign='center';
+    ctx.fillText('NEXT BLOCK LANE',center.x,492);
+  }
+
+  return{
+    instructions:'Use ◀ / ▶ or the arrow keys to choose the highlighted lane for the next block. Match 3 or more same-colored blocks in one lane. A lane can hold up to 5 blocks.',
+    canPause:true,
+    setup(){
+      reset();
+      button('◀ Rotate',()=>rotate(-1));
+      button('Rotate ▶',()=>rotate(1));
+    },
+    start(){
+      if(dead)reset();
+      started=true;
+      dead=false;
+      paused=false;
+    },
+    key(key){
+      if(key==='ArrowLeft'||key==='a'||key==='A')rotate(-1);
+      if(key==='ArrowRight'||key==='d'||key==='D')rotate(1);
+    },
+    update(dt){
+      if(!started||dead)return;
+
+      spawn+=dt;
+      fallSpeed=(42+Math.min(score,300)*0.12)*difficulty;
+      const spawnDelay=Math.max(560,1120-Math.min(score,300)*1.1);
+
+      if(spawn>=spawnDelay){
+        spawn=0;
+        spawnPiece();
+      }
+
+      settlePieces(dt);
+      clearMatches();
+      // Compact any lane after a match has been removed.
+      settlePieces(0);
+
+      if(isFull()){
+        dead=true;
+        endGame('Hexagon overflow',`Final score: ${score}. A lane filled up.`);
+      }
+    },
+    render,
+    cleanup(){}
+  };
+}
 })();
 </script>
 
@@ -162,6 +334,7 @@ return{instructions:'Rotate with ← / → or A / D. Clear groups of three match
   function openMinecraftDetails() {
     detail.classList.add('open');
     detail.setAttribute('aria-hidden', 'false');
+    openButton.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     closeButton.focus();
   }
@@ -169,18 +342,26 @@ return{instructions:'Rotate with ← / → or A / D. Clear groups of three match
   function closeMinecraftDetails() {
     detail.classList.remove('open');
     detail.setAttribute('aria-hidden', 'true');
+    openButton.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
     openButton.focus();
   }
 
-  openButton.addEventListener('click', openMinecraftDetails);
-  closeButton.addEventListener('click', closeMinecraftDetails);
+  openButton.addEventListener('click', event => {
+    event.preventDefault();
+    openMinecraftDetails();
+  });
 
-  detail.addEventListener('click', (event) => {
+  closeButton.addEventListener('click', event => {
+    event.preventDefault();
+    closeMinecraftDetails();
+  });
+
+  detail.addEventListener('click', event => {
     if (event.target === detail) closeMinecraftDetails();
   });
 
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && detail.classList.contains('open')) {
       closeMinecraftDetails();
     }
