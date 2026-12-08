@@ -12,7 +12,7 @@
 /* game library */
 .library-section{margin:58px auto 0}.library-card{background:linear-gradient(145deg,rgba(25,34,60,.98),rgba(15,20,37,.98));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:220px 1fr;max-width:760px}
 .library-art{min-height:220px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(104,211,118,.28),transparent 58%),linear-gradient(145deg,#182c25,#101a20)}
-.library-art img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}.library-copy{padding:22px;display:flex;flex-direction:column;align-items:flex-start}.library-copy h3{margin:8px 0 6px;font-size:1.35rem}.library-copy p{color:var(--muted);margin:0 0 16px;font-size:.9rem}
+.library-art img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}.library-art.image-missing::after{content:"MINECRAFT";font-weight:900;letter-spacing:.18em;color:#b6e8c0;font-size:1.1rem}.dev.image-missing::after{content:"TK";display:grid;place-items:center;width:68px;height:68px;flex:0 0 68px;border-radius:50%;border:2px solid var(--cyan);background:#202944;color:var(--cyan);font-weight:900}.library-copy{padding:22px;display:flex;flex-direction:column;align-items:flex-start}.library-copy h3{margin:8px 0 6px;font-size:1.35rem}.library-copy p{color:var(--muted);margin:0 0 16px;font-size:.9rem}
 .library-detail{position:fixed;inset:0;z-index:30;background:rgba(4,6,14,.96);backdrop-filter:blur(12px);display:none;overflow:auto;padding:16px}.library-detail.open{display:block}
 .library-detail-shell{width:min(900px,100%);margin:10px auto 30px;background:linear-gradient(145deg,#141c32,#0d1222);border:1px solid rgba(111,143,255,.24);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 20px 80px #0009}
 .library-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.library-detail-head h2{margin:0;font-size:clamp(1.5rem,4vw,2.2rem)}
@@ -22,7 +22,7 @@
 @media(max-width:600px){.library-card{grid-template-columns:1fr}.library-art{min-height:145px}.library-copy{padding:17px}.library-detail{padding:8px}.library-detail-shell{padding:14px;margin:4px auto 20px}.library-hero{min-height:150px}}
 
 /* game overlay */
-.game-modal{position:fixed;inset:0;z-index:20;background:rgba(4,6,14,.94);backdrop-filter:blur(12px);display:none;overflow:auto;padding:16px;overscroll-behavior:contain}.game-modal.open{display:block}.game-shell{width:min(760px,100%);margin:10px auto 30px;background:linear-gradient(145deg,#141c32,#0d1222);border:1px solid rgba(111,143,255,.24);border-radius:20px;padding:18px;box-shadow:0 20px 80px #0009}.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.game-head h2{margin:0;font-size:1.35rem}.close{width:40px;height:40px;border-radius:11px;background:#222b45;border:1px solid var(--line);color:white;font-size:1.4rem}.game-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);margin:10px 0 14px}.stat{background:#0a1020;border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:.9rem}.stat b{color:var(--cyan);margin-left:5px}.game-options{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.game-options label{font-size:.82rem;color:var(--muted)}select{background:#0b1223;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px}.stage{position:relative;display:grid;place-items:center;min-height:300px;background:radial-gradient(circle at 50% 40%,rgba(52,88,160,.12),transparent 60%),#080d1a;border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}.stage canvas{display:block;width:min(100%,520px);height:auto;max-height:62vh;touch-action:none}.overlay-message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,9,20,.66);text-align:center;padding:20px}.overlay-message.hidden{display:none}.overlay-message h3{margin:0;font-size:1.6rem}.overlay-message p{margin:0;color:var(--muted)}.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}.control-pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin:12px auto 2px}.control-pad button{border:1px solid rgba(53,230,255,.3);background:#17243b;color:var(--cyan);border-radius:10px;font-size:1.15rem;touch-action:none}.control-pad .up{grid-column:2}.control-pad .left{grid-column:1;grid-row:2}.control-pad .down{grid-column:2;grid-row:2}.control-pad .right{grid-column:3;grid-row:2}.mole-grid{width:min(100%,420px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}.hole{aspect-ratio:1;border-radius:50%;border:3px solid #263555;background:radial-gradient(circle,#070b15 48%,#1a2540 51%,#10182c 70%);color:transparent;font-size:2.6rem;touch-action:manipulation;user-select:none}.hole.mole{color:#ffd17b;border-color:#a879ff;background:radial-gradient(circle at 50% 60%,#7140a5,#1a1737 62%);box-shadow:0 0 18px #a879ff66}.hint{color:var(--muted);text-align:center;font-size:.82rem;margin:10px 0 0}
+.game-modal{position:fixed;inset:0;z-index:20;background:rgba(4,6,14,.94);backdrop-filter:blur(12px);display:none;overflow:auto;padding:16px;overscroll-behavior:contain}.game-modal.open{display:block}.game-modal,.library-detail{overscroll-behavior:contain}.game-shell{width:min(760px,100%);margin:10px auto 30px;background:linear-gradient(145deg,#141c32,#0d1222);border:1px solid rgba(111,143,255,.24);border-radius:20px;padding:18px;box-shadow:0 20px 80px #0009}.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.game-head h2{margin:0;font-size:1.35rem}.close{width:40px;height:40px;border-radius:11px;background:#222b45;border:1px solid var(--line);color:white;font-size:1.4rem}.game-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);margin:10px 0 14px}.stat{background:#0a1020;border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:.9rem}.stat b{color:var(--cyan);margin-left:5px}.game-options{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.game-options label{font-size:.82rem;color:var(--muted)}select{background:#0b1223;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px}.stage{position:relative;display:grid;place-items:center;min-height:300px;background:radial-gradient(circle at 50% 40%,rgba(52,88,160,.12),transparent 60%),#080d1a;border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}.stage canvas{display:block;width:min(100%,520px);height:auto;max-height:62vh;touch-action:none}.overlay-message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,9,20,.66);text-align:center;padding:20px}.overlay-message.hidden{display:none}.overlay-message h3{margin:0;font-size:1.6rem}.overlay-message p{margin:0;color:var(--muted)}.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}.game-controls button:focus-visible,.filter:focus-visible,.play:focus-visible,.close:focus-visible,.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.control-pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin:12px auto 2px}.control-pad button{border:1px solid rgba(53,230,255,.3);background:#17243b;color:var(--cyan);border-radius:10px;font-size:1.15rem;touch-action:none}.control-pad .up{grid-column:2}.control-pad .left{grid-column:1;grid-row:2}.control-pad .down{grid-column:2;grid-row:2}.control-pad .right{grid-column:3;grid-row:2}.mole-grid{width:min(100%,420px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}.hole{aspect-ratio:1;border-radius:50%;border:3px solid #263555;background:radial-gradient(circle,#070b15 48%,#1a2540 51%,#10182c 70%);color:transparent;font-size:2.6rem;touch-action:manipulation;user-select:none}.hole.mole{color:#ffd17b;border-color:#a879ff;background:radial-gradient(circle at 50% 60%,#7140a5,#1a1737 62%);box-shadow:0 0 18px #a879ff66}.hint{color:var(--muted);text-align:center;font-size:.82rem;margin:10px 0 0}
 @media(max-width:850px){.games{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}@media(max-width:520px){.wrap{width:calc(100% - 26px)}.topbar{height:62px}.nav{gap:13px}.nav a{font-size:.82rem}.hero{padding:58px 0 34px}.hero h1{font-size:2.8rem}.games{gap:10px}.game-card{padding:12px;border-radius:14px}.game-icon{height:88px;font-size:2.7rem}.game-card p{font-size:.8rem}.card-bottom{align-items:flex-start;flex-direction:column}.play{width:100%}.game-modal{padding:8px}.game-shell{padding:12px;border-radius:15px;margin:4px auto 20px}.stage{min-height:260px}.game-head h2{font-size:1.15rem}.about-card,.dev-card{padding:18px}}
 </style>
 </head>
@@ -52,12 +52,12 @@
 </section>
 
 <section class="wrap about" id="about"><div class="about-card"><div class="eyebrow">ABOUT THE ARCADE</div><h2>Small games. Big energy.</h2><p>GameZone is a lightweight browser arcade built for quick play on phones, tablets, and desktops. No downloads, accounts, or extra libraries — just open a game and play. Best scores are saved on this device when browser storage is available.</p></div>
-<div class="dev-card" id="developer"><div class="eyebrow">THE CREATOR</div><div class="dev" style="margin-top:12px"><img src="avatar.jpg" alt="Tokoyama"><div><h3>Tokoyama</h3><small>GameZone Developer</small></div></div><div class="socials"><a href="https://www.instagram.com/i.toko_67?avpt=Nm8wNHBzN2cxcG5r" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/ui_fathi" target="_blank" rel="noopener noreferrer">Twitter / X ↗</a></div></div></section>
+<div class="dev-card" id="developer"><div class="eyebrow">THE CREATOR</div><div class="dev" style="margin-top:12px"><img src="avatar.jpg" alt="Tokoyama"><div><h3>Tokoyama</h3><small>GameZone Developer</small></div></div><div class="socials"><a href="https://www.instagram.com/i.toko_67/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/ui_fathi" target="_blank" rel="noopener noreferrer">Twitter / X ↗</a></div></div></section>
 </main><footer><div class="wrap">© <span id="year"></span> GameZone · Made for curious players.</div></footer>
 
 
-<section class="library-detail" id="minecraftDetail" aria-hidden="true"><div class="library-detail-shell">
-  <div class="library-detail-head"><div><div class="eyebrow">GAME SPOTLIGHT</div><h2>Minecraft</h2></div><button type="button" class="close" id="closeMinecraft" aria-label="Close Minecraft details">×</button></div>
+<section class="library-detail" id="minecraftDetail" role="dialog" aria-modal="true" aria-labelledby="minecraftTitle" aria-hidden="true"><div class="library-detail-shell">
+  <div class="library-detail-head"><div><div class="eyebrow">GAME SPOTLIGHT</div><h2 id="minecraftTitle">Minecraft</h2></div><button type="button" class="close" id="closeMinecraft" aria-label="Close Minecraft details">×</button></div>
   <div class="library-hero"><img src="minecraft.jpg" alt="Minecraft world"><span>BUILD · EXPLORE · SURVIVE</span></div>
   <h3>Discover a world without limits</h3>
   <p>Minecraft is one of the world's best-known sandbox games, offering a creative experience built around exploration, construction, and adventure. Its world is made of blocks that you can break, collect, craft with, and place to shape the environment around you. You might build a small shelter in a forest, design a huge castle on a mountain, create a working farm, or plan an entire city. The way you play is up to you: there is no single route that every player has to follow.</p>
@@ -79,14 +79,14 @@
   <a class="btn secondary" href="https://www.minecraft.net/en-us/store/minecraft-java-bedrock-edition-pc" target="_blank" rel="noopener noreferrer">PC edition ↗</a></div>
 </div></section>
 
-<div class="game-modal" id="modal" aria-hidden="true"><div class="game-shell"><div class="game-head"><h2 id="gameTitle">Game</h2><button class="close" id="closeGame" aria-label="Close game">×</button></div><div class="game-meta"><div class="stat">Score <b id="score">0</b></div><div class="stat" id="bestStat">Best <b id="best">0</b></div><div class="stat" id="timeStat" hidden>Time <b id="time">30</b></div></div><div class="game-options"><label for="difficulty">Speed / difficulty</label><select id="difficulty"><option value="0.8">Slow · Easy</option><option value="1" selected>Normal</option><option value="1.25">Fast · Hard</option></select><button class="btn secondary" id="pauseBtn" hidden>Pause</button><button class="btn secondary" id="restartBtn">Restart</button></div>
+<div class="game-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-hidden="true"><div class="game-shell"><div class="game-head"><h2 id="gameTitle">Game</h2><button class="close" id="closeGame" aria-label="Close game">×</button></div><div class="game-meta"><div class="stat">Score <b id="score">0</b></div><div class="stat" id="bestStat">Best <b id="best">0</b></div><div class="stat" id="timeStat" hidden>Time <b id="time">30</b></div></div><div class="game-options"><label for="difficulty">Speed / difficulty</label><select id="difficulty"><option value="0.8">Slow · Easy</option><option value="1" selected>Normal</option><option value="1.25">Fast · Hard</option></select><button class="btn secondary" id="pauseBtn" hidden>Pause</button><button class="btn secondary" id="restartBtn">Restart</button></div>
 <div class="stage" id="stage"><canvas id="canvas" width="520" height="520"></canvas><div class="overlay-message" id="message"><h3 id="messageTitle">Ready?</h3><p id="messageText">Press start when you're ready.</p><button class="btn" id="startBtn">Start game</button></div><div class="mole-grid" id="moleGrid" hidden></div></div>
 <div class="game-controls" id="gameControls"></div><div class="hint" id="hint">Use the controls to play.</div></div></div>
 <script>
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), modal=$('#modal'),canvas=$('#canvas'),ctx=canvas.getContext('2d'),stage=$('#stage');
-let active=null,raf=0,lastFrame=0,game=null,paused=false,difficulty=1,score=0,best=0;
+let active=null,raf=0,lastFrame=0,game=null,paused=false,finished=false,difficulty=1,score=0,best=0;
 const colors=['#35e6ff','#ff62c8','#a879ff','#ffd166','#75f0a5'];
 const safeStore={get(k){try{return Number(localStorage.getItem('gz-'+k))||0}catch(_){return 0}},set(k,v){try{localStorage.setItem('gz-'+k,String(v))}catch(_){}}};
 function setScore(v){score=v;$('#score').textContent=v;if(active){best=Math.max(best,safeStore.get(active));$('#best').textContent=best;if(v>best){best=v;safeStore.set(active,best)}}}
@@ -95,33 +95,33 @@ function hideMessage(){$('#message').classList.add('hidden')}
 function setCanvasSize(w,h){canvas.width=w;canvas.height=h}
 function clearControls(){ $('#gameControls').innerHTML='';$('#moleGrid').hidden=true;canvas.hidden=false;$('#timeStat').hidden=true;$('#pauseBtn').hidden=true;$('#bestStat').hidden=false}
 function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0;lastFrame=0}
-function cleanup(){stopLoop();if(game&&game.cleanup)game.cleanup();game=null;active=null;paused=false;clearControls()}
+function cleanup(){stopLoop();if(game&&game.cleanup)game.cleanup();game=null;active=null;paused=false;finished=false;clearControls()}
 function loop(t){if(!active||paused||!game||!game.update)return;const dt=Math.min(40,t-(lastFrame||t));lastFrame=t;game.update(dt,t);if(game.render)game.render();if(active&&!paused)raf=requestAnimationFrame(loop)}
 function startLoop(){stopLoop();lastFrame=0;raf=requestAnimationFrame(loop)}
-function showGame(id){cleanup();active=id;difficulty=Number($('#difficulty').value);setScore(0);best=safeStore.get(id);$('#best').textContent=best;$('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#pauseBtn').hidden=true;$('#restartBtn').hidden=false;
+function showGame(id){cleanup();active=id;finished=false;difficulty=Number($('#difficulty').value);setScore(0);best=safeStore.get(id);$('#best').textContent=best;$('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#pauseBtn').hidden=true;$('#restartBtn').hidden=false;
 const titles={snake:'🐍 Snake',mole:'🔨 Hit the Mole',cube:'🧊 Cube Tower',hex:'⬡ Hextris'};$('#gameTitle').textContent=titles[id];if(id==='snake')game=createSnake();if(id==='mole')game=createMole();if(id==='cube')game=createCube();if(id==='hex')game=createHex();if(game.setup)game.setup();setMessage('Ready?',game.instructions||'Press start when you are ready.');}
 function closeGame(){cleanup();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function start(){if(!game)return;if(game.start)game.start();hideMessage();paused=false;$('#pauseBtn').hidden=!game.canPause;$('#pauseBtn').textContent='Pause';if(game.update)startLoop()}
 function restart(){if(!active)return;const id=active;showGame(id)}
 function togglePause(){if(!game||!game.canPause)return;paused=!paused;$('#pauseBtn').textContent=paused?'Resume':'Pause';if(paused)setMessage('Paused','Take a breather. Resume when ready.','Resume');else{hideMessage();startLoop()}}
-$('#startBtn').addEventListener('click',()=>{if(paused)togglePause();else start()});$('#closeGame').addEventListener('click',closeGame);$('#restartBtn').addEventListener('click',restart);$('#pauseBtn').addEventListener('click',togglePause);
+$('#startBtn').addEventListener('click',()=>{if(finished){const id=active;showGame(id);start()}else if(paused)togglePause();else start()});$('#closeGame').addEventListener('click',closeGame);modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});$('#restartBtn').addEventListener('click',restart);$('#pauseBtn').addEventListener('click',togglePause);
 $('#difficulty').addEventListener('change',()=>{difficulty=Number($('#difficulty').value);if(active)restart()});
 document.addEventListener('keydown',e=>{if(!active||!game)return;const tag=document.activeElement?.tagName;if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d','W','A','S','D'].includes(e.key)){if(!['snake','cube','hex'].includes(active))return;e.preventDefault();if(e.key===' '&&active==='cube'){game.action&&game.action();return}game.key&&game.key(e.key)}if(e.key==='Escape')closeGame()});
 $('#gameCards').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)showGame(b.dataset.game)});
 $('#year').textContent=new Date().getFullYear();
-let filter='all';function filterCards(){const q=$('#search').value.trim().toLowerCase();let n=0;document.querySelectorAll('.game-card').forEach(c=>{const ok=(filter==='all'||c.dataset.category===filter)&&c.dataset.name.includes(q);c.style.display=ok?'flex':'none';if(ok)n++});$('#empty').style.display=n?'none':'block'}
+let filter='all';function filterCards(){const q=$('#search').value.trim().toLowerCase();let n=0;document.querySelectorAll('.game-card').forEach(c=>{const haystack=(c.dataset.name+' '+c.textContent).toLowerCase();const ok=(filter==='all'||c.dataset.category===filter)&&haystack.includes(q);c.style.display=ok?'flex':'none';if(ok)n++});$('#empty').style.display=n?'none':'block'}
 $('#search').addEventListener('input',filterCards);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;filterCards()}));
-function button(label,fn){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.addEventListener('pointerdown',e=>{e.preventDefault();fn()});$('#gameControls').append(b);return b}
-function touchPad(fn){const pad=document.createElement('div');pad.className='control-pad';[['↑','up','up'],['←','left','left'],['↓','down','down'],['→','right','right']].forEach(([t,c,k])=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('pointerdown',e=>{e.preventDefault();fn(k)});pad.append(b)});$('#gameControls').append(pad)}
-function endGame(title='Game over',text='Nice try! Restart to play again.'){stopLoop();paused=true;$('#pauseBtn').hidden=true;setMessage(title,text,'Play again')}
+function button(label,fn){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.addEventListener('click',fn);$('#gameControls').append(b);return b}
+function touchPad(fn){const pad=document.createElement('div');pad.className='control-pad';[['↑','up','up'],['←','left','left'],['↓','down','down'],['→','right','right']].forEach(([t,c,k])=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',()=>fn(k));pad.append(b)});$('#gameControls').append(pad)}
+function endGame(title='Game over',text='Nice try! Restart to play again.'){stopLoop();finished=true;paused=true;$('#pauseBtn').hidden=true;setMessage(title,text,'Play again')}
 
 /* SNAKE */
 function createSnake(){const size=20,cell=20;let snake,dir,next,food,tick=0,interval=150,dead=false,started=false;
-function placeFood(){let p;do{p={x:Math.floor(Math.random()*size),y:Math.floor(Math.random()*size)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));food=p}
+function placeFood(){const free=[];for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!snake.some(s=>s.x===x&&s.y===y))free.push({x,y});if(!free.length){dead=true;endGame('You filled the board!',`Final score: ${score}. Perfect run.`);return}food=free[Math.floor(Math.random()*free.length)]}
 function reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};next={...dir};placeFood();tick=0;interval=150/difficulty;dead=false;started=false;setScore(0);setCanvasSize(400,400)}
 function turn(k){const map={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};const d=map[k];if(d&&!(d.x===-dir.x&&d.y===-dir.y))next=d}
 function key(k){turn(({ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[k])}
-function step(){dir=next;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=size||h.y>=size||snake.some((s,i)=>i>0&&s.x===h.x&&s.y===h.y)){dead=true;endGame('Game over',`Final score: ${score}. Your best: ${best}.`);return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){setScore(score+10);interval=Math.max(58,interval*.94);placeFood()}else snake.pop()}
+function step(){dir=next;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};const eating=h.x===food.x&&h.y===food.y;const body=snake.slice(0,eating?snake.length:snake.length-1);if(h.x<0||h.y<0||h.x>=size||h.y>=size||body.some(s=>s.x===h.x&&s.y===h.y)){dead=true;endGame('Game over',`Final score: ${score}. Your best: ${best}.`);return}snake.unshift(h);if(eating){setScore(score+10);interval=Math.max(58,interval*.94);placeFood()}else snake.pop()}
 return{instructions:'Use arrow keys or WASD. On mobile, use the direction pad.',canPause:true,setup(){reset();touchPad(turn)},start(){if(dead)reset();started=true;paused=false;},key,update(dt){if(!started||dead)return;tick+=dt;if(tick>=interval){tick%=interval;step()}},render(){ctx.fillStyle='#080d1a';ctx.fillRect(0,0,400,400);ctx.strokeStyle='rgba(100,140,200,.08)';for(let i=0;i<=20;i++){ctx.beginPath();ctx.moveTo(i*20,0);ctx.lineTo(i*20,400);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*20);ctx.lineTo(400,i*20);ctx.stroke()}ctx.fillStyle='#ff62c8';ctx.shadowColor='#ff62c8';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(food.x*20+10,food.y*20+10,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;snake.forEach((s,i)=>{ctx.fillStyle=i?'#239dbb':'#35e6ff';ctx.beginPath();ctx.roundRect(s.x*20+2,s.y*20+2,16,16,5);ctx.fill()})},cleanup(){}}}
 
 /* HIT THE MOLE */
@@ -129,7 +129,7 @@ function createMole(){let scoreLocal=0,time=30,elapsed=0,spawn=0,activeHole=-1,r
 function draw(){holes.forEach((b,i)=>{b.classList.toggle('mole',i===activeHole)})}
 function choose(){let n=Math.floor(Math.random()*9);if(n===activeHole)n=(n+1+Math.floor(Math.random()*8))%9;activeHole=n;draw()}
 function finish(){running=false;over=true;endGame('Time is up!',`You scored ${scoreLocal} points.`, 'Play again')}
-function reset(){scoreLocal=0;time=30;elapsed=0;spawn=0;activeHole=-1;round=0;running=false;over=false;setScore(0);$('#timeStat').hidden=false;$('#time').textContent='30';$('#bestStat').hidden=true;canvas.hidden=true;const grid=$('#moleGrid');grid.hidden=false;grid.innerHTML='';holes=[];for(let i=0;i<9;i++){const b=document.createElement('button');b.className='hole';b.setAttribute('aria-label','Hole '+(i+1));b.addEventListener('pointerdown',e=>{e.preventDefault();if(running&&i===activeHole){scoreLocal+=10;setScore(scoreLocal);activeHole=-1;draw();round++}});grid.append(b);holes.push(b)}}
+function reset(){scoreLocal=0;time=30;elapsed=0;spawn=0;activeHole=-1;round=0;running=false;over=false;setScore(0);$('#timeStat').hidden=false;$('#time').textContent='30';$('#bestStat').hidden=true;canvas.hidden=true;const grid=$('#moleGrid');grid.hidden=false;grid.innerHTML='';holes=[];for(let i=0;i<9;i++){const b=document.createElement('button');b.className='hole';b.setAttribute('aria-label','Hole '+(i+1));b.addEventListener('click',()=>{if(running&&i===activeHole){scoreLocal+=10;setScore(scoreLocal);activeHole=-1;draw();round++}});grid.append(b);holes.push(b)}}
 return{instructions:'Tap the mole as soon as it appears. You have 30 seconds.',canPause:false,setup(){reset()},start(){if(over)reset();running=true;paused=false;choose()},update(dt){if(!running)return;elapsed+=dt;spawn+=dt;time=Math.max(0,30-elapsed/1000);$('#time').textContent=time.toFixed(1);const delay=Math.max(430,1050-round*18)/difficulty;if(spawn>=delay){spawn=0;choose()}if(elapsed>=30000)finish()},render(){},cleanup(){holes.forEach(b=>b.replaceWith(b.cloneNode(false)))}}}
 
 /* CUBE TOWER */
@@ -143,181 +143,94 @@ return{instructions:'Tap anywhere in the game or press Space to drop the moving 
 function createHex(){
   let pieces=[],spawn=0,fallSpeed=42,started=false,dead=false,activeLane=0;
   const center={x:260,y:255},radius=82,tileSize=24,slotGap=27;
-  const innerSlot=radius+18;
+  const innerSlot=radius+18,outerLimit=235,maxPerLane=6;
   const colorsHex=['#35e6ff','#ff62c8','#a879ff','#ffd166'];
 
   function lanePoint(lane,dist){
     const a=lane*Math.PI/3-Math.PI/2;
     return{x:center.x+Math.cos(a)*dist,y:center.y+Math.sin(a)*dist};
   }
-
+  function lanePieces(lane){
+    return pieces.filter(p=>p.lane===lane).sort((a,b)=>a.dist-b.dist||a.order-b.order);
+  }
   function reset(){
-    pieces=[];
-    spawn=0;
-    fallSpeed=42*difficulty;
-    started=false;
-    dead=false;
-    activeLane=0;
-    setScore(0);
-    setCanvasSize(520,520);
+    pieces=[];spawn=0;fallSpeed=42*difficulty;started=false;dead=false;activeLane=0;
+    setScore(0);setCanvasSize(520,520);
   }
-
-  // Rotation selects the lane that receives the next block.
-  function rotate(direction){
-    if(started&&!dead)activeLane=(activeLane+direction+6)%6;
-  }
-
+  function rotate(direction){if(started&&!dead)activeLane=(activeLane+direction+6)%6;}
   function spawnPiece(){
-    const color=Math.floor(Math.random()*colorsHex.length);
-    pieces.push({lane:activeLane,color,dist:245});
+    const stack=lanePieces(activeLane);
+    if(stack.length>=maxPerLane){dead=true;endGame('Hexagon overflow',`Final score: ${score}. A lane filled up.`);return false;}
+    // Keep a full tile gap at the outer entrance; never spawn on top of another tile.
+    if(stack.length&&stack[stack.length-1].dist>outerLimit-slotGap)return false;
+    const order=pieces.reduce((n,p)=>Math.max(n,p.order+1),0);
+    pieces.push({lane:activeLane,color:Math.floor(Math.random()*colorsHex.length),dist:outerLimit,order});
+    return true;
   }
-
-  // Blocks move toward the center and stop behind the block ahead of them.
   function settlePieces(dt){
     const movement=fallSpeed*dt/1000;
     for(let lane=0;lane<6;lane++){
-      const lanePieces=pieces
-        .filter(p=>p.lane===lane)
-        .sort((a,b)=>a.dist-b.dist);
-
-      lanePieces.forEach((piece,index)=>{
-        const stopAt=innerSlot+index*slotGap;
-        piece.dist=Math.max(stopAt,piece.dist-movement);
-      });
+      const stack=lanePieces(lane);
+      let previous=innerSlot-slotGap;
+      for(const piece of stack){
+        // A block can never pass the inner block or overlap it, even during movement.
+        piece.dist=Math.max(piece.dist-movement,previous+slotGap,innerSlot);
+        previous=piece.dist;
+      }
     }
   }
-
   function clearMatches(){
     const remove=new Set();
-
     for(let lane=0;lane<6;lane++){
-      const lanePieces=pieces
-        .filter(p=>p.lane===lane)
-        .sort((a,b)=>a.dist-b.dist);
-
+      const stack=lanePieces(lane);
       let run=[];
-      const flushRun=()=>{
-        if(run.length>=3)run.forEach(piece=>remove.add(piece));
+      const flush=()=>{
+        if(run.length>=3&&run.every(p=>p.dist<=innerSlot+(stack.indexOf(p))*slotGap+0.5))run.forEach(p=>remove.add(p));
         run=[];
       };
-
-      for(const piece of lanePieces){
-        if(run.length===0||run[run.length-1].color===piece.color){
-          run.push(piece);
-        }else{
-          flushRun();
-          run=[piece];
-        }
+      for(const piece of stack){
+        if(!run.length||run[run.length-1].color===piece.color)run.push(piece);
+        else{flush();run=[piece];}
       }
-      flushRun();
+      flush();
     }
-
-    if(remove.size){
-      pieces=pieces.filter(piece=>!remove.has(piece));
-      setScore(score+remove.size*10);
-    }
+    if(remove.size){pieces=pieces.filter(p=>!remove.has(p));setScore(score+remove.size*10);}
   }
-
-  function isFull(){
-    for(let lane=0;lane<6;lane++){
-      if(pieces.filter(piece=>piece.lane===lane).length>=6)return true;
-    }
-    return false;
-  }
-
   function render(){
-    ctx.fillStyle='#080d1a';
-    ctx.fillRect(0,0,520,520);
-
-    // Six lanes; the highlighted lane is where the next block will appear.
+    ctx.fillStyle='#080d1a';ctx.fillRect(0,0,520,520);
     for(let lane=0;lane<6;lane++){
-      const a=lane*Math.PI/3-Math.PI/2;
-      const selected=lane===activeLane;
+      const a=lane*Math.PI/3-Math.PI/2,selected=lane===activeLane;
       ctx.strokeStyle=selected?'rgba(53,230,255,.9)':'rgba(120,150,220,.22)';
-      ctx.lineWidth=selected?4:2;
-      ctx.beginPath();
+      ctx.lineWidth=selected?4:2;ctx.beginPath();
       ctx.moveTo(center.x+Math.cos(a)*radius,center.y+Math.sin(a)*radius);
-      ctx.lineTo(center.x+Math.cos(a)*245,center.y+Math.sin(a)*245);
-      ctx.stroke();
+      ctx.lineTo(center.x+Math.cos(a)*outerLimit,center.y+Math.sin(a)*outerLimit);ctx.stroke();
     }
-
-    // Center hexagon.
-    ctx.save();
-    ctx.translate(center.x,center.y);
-    ctx.beginPath();
-    for(let i=0;i<6;i++){
-      const a=i*Math.PI/3-Math.PI/2;
-      const x=Math.cos(a)*radius,y=Math.sin(a)*radius;
-      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-    }
-    ctx.closePath();
-    ctx.fillStyle='#17213b';
-    ctx.fill();
-    ctx.lineWidth=5;
-    ctx.strokeStyle='#35e6ff';
-    ctx.stroke();
-    ctx.restore();
-
-    // Incoming and stacked blocks.
+    ctx.save();ctx.translate(center.x,center.y);ctx.beginPath();
+    for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2,x=Math.cos(a)*radius,y=Math.sin(a)*radius;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+    ctx.closePath();ctx.fillStyle='#17213b';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#35e6ff';ctx.stroke();ctx.restore();
     pieces.forEach(piece=>{
-      const point=lanePoint(piece.lane,piece.dist);
-      ctx.fillStyle=colorsHex[piece.color];
-      ctx.shadowColor=ctx.fillStyle;
-      ctx.shadowBlur=13;
-      ctx.beginPath();
-      ctx.roundRect(point.x-tileSize/2,point.y-tileSize/2,tileSize,tileSize,6);
-      ctx.fill();
-      ctx.shadowBlur=0;
+      const point=lanePoint(piece.lane,piece.dist);ctx.fillStyle=colorsHex[piece.color];
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.beginPath();
+      ctx.roundRect(point.x-tileSize/2,point.y-tileSize/2,tileSize,tileSize,6);ctx.fill();ctx.shadowBlur=0;
     });
-
-    ctx.fillStyle='#9ca8c7';
-    ctx.font='13px system-ui';
-    ctx.textAlign='center';
-    ctx.fillText('NEXT BLOCK LANE',center.x,492);
+    ctx.fillStyle='#9ca8c7';ctx.font='13px system-ui';ctx.textAlign='center';
+    ctx.fillText(`NEXT BLOCK LANE · ${activeLane+1}`,center.x,492);
   }
-
   return{
-    instructions:'Use ◀ / ▶ or the arrow keys to choose the highlighted lane for the next block. Match 3 or more same-colored blocks in one lane. A lane can hold up to 5 blocks.',
+    instructions:'Use ◀ / ▶ or the arrow keys to select a lane for the next block. Blocks travel inward and stack without overlapping. Match 3 or more adjacent settled blocks of the same color. A lane holds up to 6 blocks.',
     canPause:true,
-    setup(){
-      reset();
-      button('◀ Rotate',()=>rotate(-1));
-      button('Rotate ▶',()=>rotate(1));
-    },
-    start(){
-      if(dead)reset();
-      started=true;
-      dead=false;
-      paused=false;
-    },
-    key(key){
-      if(key==='ArrowLeft'||key==='a'||key==='A')rotate(-1);
-      if(key==='ArrowRight'||key==='d'||key==='D')rotate(1);
-    },
+    setup(){reset();button('◀ Rotate',()=>rotate(-1));button('Rotate ▶',()=>rotate(1));},
+    start(){if(dead)reset();started=true;dead=false;paused=false;},
+    key(key){if(key==='ArrowLeft'||key==='a'||key==='A')rotate(-1);if(key==='ArrowRight'||key==='d'||key==='D')rotate(1);},
     update(dt){
       if(!started||dead)return;
-
-      spawn+=dt;
-      fallSpeed=(42+Math.min(score,300)*0.12)*difficulty;
-      const spawnDelay=Math.max(560,1120-Math.min(score,300)*1.1);
-
-      if(spawn>=spawnDelay){
-        spawn=0;
-        spawnPiece();
-      }
-
-      settlePieces(dt);
-      clearMatches();
-      // Compact any lane after a match has been removed.
-      settlePieces(0);
-
-      if(isFull()){
-        dead=true;
-        endGame('Hexagon overflow',`Final score: ${score}. A lane filled up.`);
-      }
+      spawn+=dt;fallSpeed=(42+Math.min(score,300)*0.12)*difficulty;
+      const spawnDelay=Math.max(650,1120-Math.min(score,300)*1.1);
+      if(spawn>=spawnDelay){if(spawnPiece())spawn=0;else if(dead)return;else spawn=spawnDelay-120;}
+      settlePieces(dt);clearMatches();
+      if(pieces.some(p=>p.dist>outerLimit+tileSize/2)){dead=true;endGame('Hexagon overflow',`Final score: ${score}. A lane filled up.`);}
     },
-    render,
-    cleanup(){}
+    render,cleanup(){}
   };
 }
 })();
@@ -330,6 +243,18 @@ function createHex(){
   const detail = document.getElementById('minecraftDetail');
 
   if (!openButton || !closeButton || !detail) return;
+
+  const fallbackImage = img => { img.hidden = true; img.parentElement.classList.add('image-missing'); };
+  document.querySelectorAll('.library-art img,.library-hero img').forEach(img => {
+    img.addEventListener('error', () => fallbackImage(img), { once: true });
+    if (img.complete && img.naturalWidth === 0) fallbackImage(img);
+  });
+  const avatar = document.querySelector('.dev img');
+  if (avatar) {
+    avatar.addEventListener('error', () => fallbackImage(avatar), { once: true });
+    if (avatar.complete && avatar.naturalWidth === 0) fallbackImage(avatar);
+  }
+  const previousFocus = () => openButton;
 
   function openMinecraftDetails() {
     detail.classList.add('open');
