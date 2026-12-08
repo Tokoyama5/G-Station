@@ -150,4 +150,42 @@ function render(){ctx.fillStyle='#080d1a';ctx.fillRect(0,0,520,520);for(let l=0;
 return{instructions:'Rotate with ← / → or A / D. Clear groups of three matching colors before blocks reach the center.',canPause:true,setup(){reset();button('◀ Rotate',()=>rotate(-1));button('Rotate ▶',()=>rotate(1))},start(){if(dead)reset();started=true;dead=false;paused=false;},key(k){if(k==='ArrowLeft'||k==='a'||k==='A')rotate(-1);if(k==='ArrowRight'||k==='d'||k==='D')rotate(1)},update(dt){if(!started||dead)return;elapsed+=dt;spawn+=dt;fallSpeed=(42+score*.22)*difficulty;if(spawn>Math.max(390,1050-score*2)){spawn=0;spawnPiece()}pieces.forEach(p=>p.dist-=fallSpeed*dt/1000);countMatches();if(pieces.some(p=>p.dist<radius+15)){dead=true;endGame('Hexagon overflow',`Final score: ${score}.`)}},render,cleanup(){}}}
 })();
 </script>
+
+<script>
+(() => {
+  const openButton = document.getElementById('openMinecraft');
+  const closeButton = document.getElementById('closeMinecraft');
+  const detail = document.getElementById('minecraftDetail');
+
+  if (!openButton || !closeButton || !detail) return;
+
+  function openMinecraftDetails() {
+    detail.classList.add('open');
+    detail.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+
+  function closeMinecraftDetails() {
+    detail.classList.remove('open');
+    detail.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    openButton.focus();
+  }
+
+  openButton.addEventListener('click', openMinecraftDetails);
+  closeButton.addEventListener('click', closeMinecraftDetails);
+
+  detail.addEventListener('click', (event) => {
+    if (event.target === detail) closeMinecraftDetails();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && detail.classList.contains('open')) {
+      closeMinecraftDetails();
+    }
+  });
+})();
+</script>
+
 </body></html>
