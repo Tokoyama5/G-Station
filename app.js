@@ -82,6 +82,9 @@ const GAMES = [
     long: [
       'Call of Duty: Mobile brings the series\' fast-paced first-person shooting to smartphones and tablets. Matches are built around quick reactions, smooth aiming, and teamwork, with a range of multiplayer modes and maps for different styles of play.',
       'The game is designed for touchscreens, with customizable controls so you can set up buttons and aim in the way that feels most natural. Short matches make it easy to play in brief sessions, while longer rounds reward practice and strategy.'
+    ],
+    downloads: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter' }
     ]
   }
 ];
