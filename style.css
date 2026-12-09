@@ -1,18 +1,21 @@
 /* ==========================================================
    𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏 — styles
-   Sections: 1 Base · 2 Header · 3 Media · 4 Featured slider
-             5 Library · 6 Game pages · 7 Developer page · 8 Responsive
+   Sections: 1 Base and background · 2 Header · 3 Media
+             4 Featured slider · 5 Library · 6 Game pages
+             7 Difficulty picker · 8 Developer page · 9 Responsive
+   Background image: put background.jpg next to index.html.
+   Change the blur or darkness in section 1.
    ========================================================== */
 
-/* ---------- 1. Base ---------- */
+/* ---------- 1. Base and background ---------- */
 :root {
-  --bg: #0b0c0f;
-  --panel: #15171d;
-  --line: #262932;
-  --ink: #ece7dc;
-  --mute: #9a968e;
-  --amber: #ffb547;
-  --teal: #5fd6c2;
+  --bg: #05070f;
+  --panel: #0c1226;
+  --line: #1c2750;
+  --ink: #e8eefc;
+  --mute: #8e9bc0;
+  --accent: #3d7bff;
+  --accent2: #8a5cff;
   --r: 14px;
 }
 
@@ -26,9 +29,25 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
+
+/* Background image: blurred (4px) with a dark overlay.
+   Blur amount is the 4px value; overlay strength is the 0.6 value. */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -2;
+  background: url("background.jpg") center / cover no-repeat;
+  filter: blur(4px);
+  transform: scale(1.05);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  background: rgba(5, 7, 15, 0.6);
+}
+
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
-:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 img { max-width: 100%; }
 
 h1, h2, h3 { font-family: "Unbounded", sans-serif; font-weight: 600; line-height: 1.2; }
@@ -50,7 +69,7 @@ footer {
   position: sticky; top: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center;
   padding: 14px clamp(16px, 4vw, 48px);
-  background: rgba(11, 12, 15, 0.85);
+  background: rgba(5, 7, 15, 0.85);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -61,7 +80,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 /* ---------- 3. Media (images with fallback) ---------- */
 .media {
   position: relative; aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #1d2028, #2a2e38);
+  background: linear-gradient(135deg, #111a36, #1e2a55);
   border-radius: var(--r); overflow: hidden;
 }
 .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -91,7 +110,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 .slide .media { position: absolute; inset: 0; border-radius: 0; }
 .slide::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(11, 12, 15, 0.92) 0%, rgba(11, 12, 15, 0.3) 70%);
+  background: linear-gradient(90deg, rgba(5, 7, 15, 0.92) 0%, rgba(5, 7, 15, 0.3) 70%);
 }
 .slide .copy {
   position: absolute; z-index: 1;
@@ -99,24 +118,24 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
   max-width: 440px;
 }
 .slide h3 { font-size: clamp(1.4rem, 4vw, 2.4rem); margin: 10px 0 8px; }
-.slide p { margin: 0; color: #cfcac0; }
+.slide p { margin: 0; color: #c3cde8; }
 .tag {
-  display: inline-block; color: var(--amber); border: 1px solid var(--amber);
+  display: inline-block; color: var(--accent); border: 1px solid var(--accent);
   padding: 2px 10px; border-radius: 99px; font-size: 0.8rem;
 }
 .nav {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--line); background: rgba(11, 12, 15, 0.7); font-size: 1.5rem;
+  border: 1px solid var(--line); background: rgba(5, 7, 15, 0.7); font-size: 1.5rem;
 }
 .prev { left: 12px; }
 .next { right: 12px; }
 .dots { position: absolute; bottom: 14px; right: 20px; z-index: 2; display: flex; gap: 8px; }
 .dots button {
   width: 9px; height: 9px; border-radius: 9px; border: 0; padding: 0;
-  background: #4a4d57; transition: width 0.3s;
+  background: #2a3360; transition: width 0.3s;
 }
-.dots button.on { background: var(--amber); width: 24px; }
+.dots button.on { background: var(--accent); width: 24px; }
 
 /* ---------- 5. Library ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
@@ -124,7 +143,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
   overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s;
 }
-.card:hover { border-color: #3a3e4a; }
+.card:hover { border-color: #2a3a6e; }
 .card .body { padding: 14px 16px 18px; }
 .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .card p { margin: 0; color: var(--mute); font-size: 0.9rem; }
@@ -132,7 +151,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 /* ---------- 6. Game pages ---------- */
 .details { max-width: 760px; margin: 0 auto; }
 .back { color: var(--mute); font-size: 0.9rem; }
-.details p { color: #cfcac0; margin: 0 0 16px; }
+.details p { color: #c3cde8; margin: 0 0 16px; }
 .gameBox {
   background: var(--panel); border: 1px solid var(--line);
   border-radius: var(--r); padding: 16px; margin-top: 24px;
@@ -141,15 +160,15 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
   gap: 12px; margin-bottom: 12px; color: var(--mute);
 }
-.hud b { color: var(--amber); font-family: "Unbounded", sans-serif; font-weight: 600; }
-.msg { color: var(--teal); font-weight: 600; min-height: 1.6em; }
+.hud b { color: var(--accent); font-family: "Unbounded", sans-serif; font-weight: 600; }
+.msg { color: #b9a4ff; font-weight: 600; min-height: 1.6em; }
 .btn {
-  background: var(--amber); color: #16120a; border: 0;
+  background: var(--accent); color: #ffffff; border: 0;
   border-radius: 99px; padding: 8px 18px; font-weight: 600;
 }
 .cv {
   display: block; margin: 0 auto; max-width: 100%; height: auto;
-  background: #0f1117; border-radius: 10px; touch-action: none;
+  background: #0a0e1c; border-radius: 10px; touch-action: none;
 }
 .dpad {
   display: grid; grid-template-columns: repeat(3, 56px); gap: 6px;
@@ -161,22 +180,33 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 .dpad .d { grid-area: 3 / 2; }
 .dpad button {
   height: 52px; border-radius: 12px; border: 1px solid var(--line);
-  background: #1c1f27; font-size: 1.1rem;
+  background: #0c1226; font-size: 1.1rem;
 }
 .holes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 340px; margin: 16px auto 0; }
 .hole {
   aspect-ratio: 1; border-radius: 50%; padding: 0; position: relative; overflow: hidden;
-  background: radial-gradient(circle at 50% 70%, #1a1c22 55%, #07080a);
+  background: radial-gradient(circle at 50% 70%, #101836 55%, #03050c);
   border: 1px solid var(--line); touch-action: manipulation; user-select: none;
 }
 .hole::after {
   content: ""; position: absolute; left: 25%; top: 25%; width: 50%; height: 50%;
   border-radius: 50%; transform: translateY(120%); transition: transform 0.15s;
-  background: radial-gradient(circle at 35% 35%, #c99a6b, #7a4f2c);
+  background: radial-gradient(circle at 35% 35%, #8fa8ff, #3d4fb0);
 }
 .hole.up::after { transform: none; }
 
-/* ---------- 7. Developer page ---------- */
+/* ---------- 7. Difficulty picker (shown before a game starts) ---------- */
+.picker { text-align: center; padding: 28px 12px; }
+.picker p { color: var(--mute); margin: 0 0 16px; }
+.levels { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.lvl {
+  min-width: 110px; padding: 10px 18px; border-radius: 99px;
+  border: 1px solid var(--accent); background: transparent;
+  color: var(--ink); font-weight: 600;
+}
+.lvl:hover { background: var(--accent); color: #ffffff; }
+
+/* ---------- 8. Developer page ---------- */
 .profile { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
 .avatar { aspect-ratio: 1; width: 200px; border-radius: 50%; }
 .placeholder { color: var(--mute); font-style: italic; }
@@ -185,10 +215,10 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
   border: 1px solid var(--line); padding: 8px 14px; border-radius: 99px;
   color: var(--mute); font-size: 0.9rem;
 }
-.links a:hover { border-color: var(--amber); color: var(--ink); }
+.links a:hover { border-color: var(--accent); color: var(--ink); }
 .section { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 
-/* ---------- 8. Responsive and motion ---------- */
+/* ---------- 9. Responsive and motion ---------- */
 @media (max-width: 640px) {
   .slide { aspect-ratio: 4 / 5; }
   .slide .copy { right: 20px; max-width: none; }
@@ -200,4 +230,4 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
-}
+   }
