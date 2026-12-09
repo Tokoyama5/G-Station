@@ -2,11 +2,12 @@
    𝑮:𝑺𝒕𝒂𝒕𝒊𝒐𝒏 — app logic
    Sections:
      A. Helpers and image fallback
-     B. Game data (edit game text, images, and download links here)
+     B. Game data (edit game text, images, banners, and download links here)
      C. Page renderers: home, game page
      D. Featured slider
      E. Routing (reads the #/game/... address)
      F. Playable games: Snake, Hit the Mole, Cube Tower
+        F0. Difficulty settings (speeds) and the level picker
    Runs on index.html and developer.html; it only renders
    the homepage when the #app container exists.
    ========================================================== */
@@ -60,7 +61,8 @@ const GAMES = [
     ],
     downloads: [
       { label: 'Official site', url: 'https://www.minecraft.net/en-us/get-minecraft' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.mojang.minecraftpe' }
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.mojang.minecraftpe' },
+      { label: 'Minecraft PE test APK (mcpedl.org)', url: 'https://mcpedl.org/minecraft-pe-26-50-apk/#download-link' }
     ]
   },
   {
@@ -77,7 +79,7 @@ const GAMES = [
     ]
   },
   {
-    id: 'codm', name: 'Call of Duty: Mobile', img: 'codm.jpg',
+    id: 'codm', name: 'Call of Duty: Mobile', img: 'codm.jpg', featured: true,
     short: 'Fast-paced multiplayer shooting on your phone.',
     long: [
       'Call of Duty: Mobile brings the series\' fast-paced first-person shooting to smartphones and tablets. Matches are built around quick reactions, smooth aiming, and teamwork, with a range of multiplayer modes and maps for different styles of play.',
@@ -216,20 +218,60 @@ if (app) {
 /* ---------- F. Playable games ---------- */
 const PLAY = {};
 
+/* F0. Difficulty settings: edit speeds here.
+   Easy = slower, Medium = faster, Hard = faster still. */
+const SNAKE_SPEED = { easy: 180, medium: 130, hard: 80 };          // ms per move
+const MOLE_SPEED  = {                                              // ms
+  easy:   { show: 1100, every: 900 },   // how long a mole stays up / gap between moles
+  medium: { show: 900,  every: 700 },
+  hard:   { show: 550,  every: 450 }
+};
+const CUBE_SPEED  = { easy: 1.6, medium: 2.2, hard: 3.0 };         // starting slide speed
+const CUBE_RAMP   = { easy: 0.08, medium: 0.12, hard: 0.16 };      // speed added per block
+
+// The level picker shown before each game starts.
+const pickerHTML = () => `
+  <div class="picker">
+    <p>Choose a difficulty to start</p>
+    <div class="levels">
+      <button class="lvl" data-lvl="easy">Easy</button>
+      <button class="lvl" data-lvl="medium">Medium</button>
+      <button class="lvl" data-lvl="hard">Hard</button>
+    </div>
+  </div>`;
+
+// When a level is clicked: hide the picker, show the game, and call onStart(level).
+const onPick = (box, onStart) =>
+  box.querySelectorAll('.lvl').forEach(b => b.onclick = () => {
+    box.querySelector('.picker').hidden = true;
+    box.querySelector('.arena').hidden = false;
+    onStart(b.dataset.lvl);
+  });
+
+// Show the picker again and hide the game.
+const showPicker = box => {
+  box.querySelector('.picker').hidden = false;
+  box.querySelector('.arena').hidden = true;
+};
+
 /* F1. Snake */
 PLAY.snake = box => {
   box.innerHTML = `
-    <div class="hud"><span>Length <b class="sc">3</b></span><span class="msg"></span><button class="btn">Restart</button></div>
-    <canvas class="cv" width="300" height="300" aria-label="Snake board"></canvas>
-    <div class="dpad">
-      <button class="u" data-d="0,-1" aria-label="Up">▲</button>
-      <button class="l" data-d="-1,0" aria-label="Left">◀</button>
-      <button class="r" data-d="1,0" aria-label="Right">▶</button>
-      <button class="d" data-d="0,1" aria-label="Down">▼</button>
+    ${pickerHTML()}
+    <div class="arena" hidden>
+      <div class="hud"><span>Length <b class="sc">3</b></span><span class="msg"></span><button class="btn restart">Restart</button></div>
+      <canvas class="cv" width="300" height="300" aria-label="Snake board"></canvas>
+      <div class="dpad">
+        <button class="u" data-d="0,-1" aria-label="Up">▲</button>
+        <button class="l" data-d="-1,0" aria-label="Left">◀</button>
+        <button class="r" data-d="1,0" aria-label="Right">▶</button>
+        <button class="d" data-d="0,1" aria-label="Down">▼</button>
+      </div>
     </div>`;
   const cv = box.querySelector('canvas'), c = cv.getContext('2d');
   const N = 15, S = cv.width / N;
   const scEl = box.querySelector('.sc'), msg = box.querySelector('.msg');
+  let level = 'medium';
   let snake, dir, next, food, timer;
 
   const spawn = () => {
@@ -237,12 +279,12 @@ PLAY.snake = box => {
     while (snake.some(p => p.x === food.x && p.y === food.y));
   };
   const draw = () => {
-    c.fillStyle = '#0f1117';
+    c.fillStyle = '#0a0e1c';
     c.fillRect(0, 0, cv.width, cv.height);
-    c.fillStyle = '#ffb547';
+    c.fillStyle = '#b58cff';
     c.fillRect(food.x * S + 3, food.y * S + 3, S - 6, S - 6);
     snake.forEach((p, k) => {
-      c.fillStyle = k ? '#5fd6c2' : '#d9fff8';
+      c.fillStyle = k ? '#3d7bff' : '#e8eefc';
       c.fillRect(p.x * S + 1, p.y * S + 1, S - 2, S - 2);
     });
   };
@@ -263,7 +305,7 @@ PLAY.snake = box => {
     }
     draw();
   };
-  const reset = () => {
+  const start = () => {
     snake = [{ x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 }];
     dir = next = { x: 1, y: 0 };
     msg.textContent = '';
@@ -271,7 +313,7 @@ PLAY.snake = box => {
     spawn();
     draw();
     clearInterval(timer);
-    timer = setInterval(step, 130);
+    timer = setInterval(step, SNAKE_SPEED[level]);
   };
   const turn = (x, y) => {
     if (x === -dir.x && y === -dir.y) return;
@@ -302,20 +344,27 @@ PLAY.snake = box => {
     Math.abs(dx) > Math.abs(dy) ? turn(Math.sign(dx), 0) : turn(0, Math.sign(dy));
   };
 
-  box.querySelector('.btn').onclick = reset;
-  reset();
+  box.querySelector('.restart').onclick = () => {
+    clearInterval(timer);
+    showPicker(box);
+  };
+  onPick(box, lv => { level = lv; start(); });
   return () => { clearInterval(timer); removeEventListener('keydown', onKey); };
 };
 
 /* F2. Hit the Mole */
 PLAY.mole = box => {
   box.innerHTML = `
-    <div class="hud"><span>Score <b class="sc">0</b></span><span>Time <b class="tm">30</b></span><button class="btn">Start</button></div>
-    <p class="msg">Press Start, then tap the moles.</p>
-    <div class="holes">${'<button class="hole" aria-label="Hole"></button>'.repeat(9)}</div>`;
+    ${pickerHTML()}
+    <div class="arena" hidden>
+      <div class="hud"><span>Score <b class="sc">0</b></span><span>Time <b class="tm">30</b></span><button class="btn restart">Restart</button></div>
+      <p class="msg">Hit 25 moles to win.</p>
+      <div class="holes">${'<button class="hole" aria-label="Hole"></button>'.repeat(9)}</div>
+    </div>`;
   const holes = [...box.querySelectorAll('.hole')];
   const scEl = box.querySelector('.sc'), tmEl = box.querySelector('.tm');
-  const msg = box.querySelector('.msg'), btn = box.querySelector('.btn');
+  const msg = box.querySelector('.msg');
+  let level = 'medium';
   let score = 0, left = 30, at = -1, active = false, hide, iv = [];
 
   const clear = () => { iv.forEach(clearInterval); iv = []; clearTimeout(hide); };
@@ -325,17 +374,16 @@ PLAY.mole = box => {
     lower();
     at = Math.floor(Math.random() * 9);
     holes[at].classList.add('up');
-    hide = setTimeout(lower, 900);
+    hide = setTimeout(lower, MOLE_SPEED[level].show);
   };
-  const finish = text => { active = false; clear(); lower(); msg.textContent = text; btn.textContent = 'Play again'; };
+  const finish = text => { active = false; clear(); lower(); msg.textContent = text; };
   const start = () => {
     clear();
     score = 0; left = 30; active = true;
     scEl.textContent = 0; tmEl.textContent = left;
     msg.textContent = 'Hit 25 moles to win.';
-    btn.textContent = 'Restart';
     spawn();
-    iv.push(setInterval(spawn, 700));
+    iv.push(setInterval(spawn, MOLE_SPEED[level].every));
     iv.push(setInterval(() => {
       left--;
       tmEl.textContent = left;
@@ -352,27 +400,35 @@ PLAY.mole = box => {
     if (score >= 25) finish('You win!');
   }));
 
-  btn.onclick = start;
+  box.querySelector('.restart').onclick = () => {
+    active = false; clear(); lower();
+    showPicker(box);
+  };
+  onPick(box, lv => { level = lv; start(); });
   return () => { active = false; clear(); };
 };
 
 /* F3. Cube Tower */
 PLAY.cube = box => {
   box.innerHTML = `
-    <div class="hud"><span>Stacked <b class="sc">0</b></span><span class="msg">Tap to drop the block.</span><button class="btn">Restart</button></div>
-    <canvas class="cv" width="300" height="420" aria-label="Cube Tower board"></canvas>`;
+    ${pickerHTML()}
+    <div class="arena" hidden>
+      <div class="hud"><span>Stacked <b class="sc">0</b></span><span class="msg">Tap to drop the block.</span><button class="btn restart">Restart</button></div>
+      <canvas class="cv" width="300" height="420" aria-label="Cube Tower board"></canvas>
+    </div>`;
   const cv = box.querySelector('canvas'), c = cv.getContext('2d');
   const scEl = box.querySelector('.sc'), msg = box.querySelector('.msg');
   const W = 300, H = 420, BH = 22, BW = 150, WIN = 15;
-  let stack, cur, state, speed, raf;
+  let level = 'medium';
+  let stack, cur, state = 'stop', speed, raf;
 
   const yOf = (i, camY) => H - 30 - (i + 1) * BH + camY;
   const draw = () => {
-    c.fillStyle = '#0f1117';
+    c.fillStyle = '#0a0e1c';
     c.fillRect(0, 0, W, H);
     const camY = Math.max(0, (stack.length + 1) * BH - (H - 130));
     const paint = (b, i) => {
-      c.fillStyle = `hsl(${30 + i * 11} 80% 60%)`;
+      c.fillStyle = `hsl(${215 + i * 6} 85% 62%)`;
       c.fillRect(b.x, yOf(i, camY), b.w, BH - 3);
     };
     stack.forEach(paint);
@@ -387,11 +443,11 @@ PLAY.cube = box => {
     draw();
     if (state === 'play') raf = requestAnimationFrame(loop);
   };
-  const reset = () => {
+  const start = () => {
     cancelAnimationFrame(raf);
     stack = [{ x: (W - BW) / 2, w: BW }];
     cur = { x: 0, w: BW, dir: 1 };
-    speed = 2.2;
+    speed = CUBE_SPEED[level];
     state = 'play';
     scEl.textContent = 0;
     msg.textContent = 'Tap to drop the block.';
@@ -409,7 +465,7 @@ PLAY.cube = box => {
     }
     stack.push({ x: l, w: r - l });
     cur = { x: 0, w: r - l, dir: -cur.dir };
-    speed = 2.2 + (stack.length - 1) * 0.12;
+    speed = CUBE_SPEED[level] + (stack.length - 1) * CUBE_RAMP[level];
     scEl.textContent = stack.length - 1;
     if (stack.length - 1 >= WIN) {
       state = 'win';
@@ -423,7 +479,12 @@ PLAY.cube = box => {
     if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); drop(); }
   };
   addEventListener('keydown', onKey);
-  box.querySelector('.btn').onclick = reset;
-  reset();
+
+  box.querySelector('.restart').onclick = () => {
+    cancelAnimationFrame(raf);
+    state = 'stop';
+    showPicker(box);
+  };
+  onPick(box, lv => { level = lv; start(); });
   return () => { state = 'stop'; cancelAnimationFrame(raf); removeEventListener('keydown', onKey); };
 };
